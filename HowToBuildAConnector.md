@@ -310,7 +310,7 @@ user will be able to select a tag and the connector will retrieve the most popul
     </pre>
 
 The OAuth boilerplate connector (which we used as our baseline for the Stack Overflow connector) defines a function called ```getSampleDataSetList```.
-Find the ```getSampleDataSetList``` function and replace the entire function with the following:
+Find the ```getSampleDataSetList``` function and replace the entire function with the following (we will walk through the code below):
 
     /*
      * This function retrieves a list of popular tags from Stack Overflow 
@@ -321,8 +321,8 @@ Find the ```getSampleDataSetList``` function and replace the entire function wit
     this.getSampleDataSetList = function(pipe, done){
         
         // auth params required to connecto to Stack Overflow 
-        var authParams = '&access_token=' + encodeURIComponent('HnQXemNNAe8SrWia50H(Og))');
-        authParams += "&key="  + encodeURIComponent('VK4XJN3aq4fa3RXOGDJjPg((');
+        var authParams = '&access_token=' + encodeURIComponent(pipe.oAuth.accessToken);
+        authParams += "&key="  + encodeURIComponent(stackoverflowKey);
         var requestOptions = {
             url : 'https://api.stackexchange.com/2.2/tags?order=desc&sort=popular&site=stackoverflow' + authParams,
             encoding: null
@@ -375,6 +375,45 @@ Find the ```getSampleDataSetList``` function and replace the entire function wit
         }); // request.get
     
     }; // getSampleDataSetList
+
+Let's walk through this function:
+
+Stack Overflow requires that the access token and app key be included as GET parameters with each request.
+Here we are using the accessToken associated the pipe (this was retrieved and saved by the connector) and the stackoverflowKey we defined earlier.
+Other services may handle authentication differently. Refer to the documentation for the service you are working with.
+
+```
+var authParams = '&access_token=' + encodeURIComponent(pipe.oAuth.accessToken);
+authParams += "&key="  + encodeURIComponent(stackoverflowKey);
+```
+
+After declaring the ```authParams``` we issue the request to Stack Overflow to retrieve popular tags.
+The URI to access this API is  **/2.2/tags**.
+
+<pre>
+var requestOptions = {
+    url : 'https://api.stackexchange.com/2.2/tags?order=desc&sort=popular&site=stackoverflow' + authParams,
+    encoding: null
+};
+        
+// submit a request to Stack Overflow to retrieve popular tags 
+request.get(requestOptions, function(err, response, body) {
+</pre>
+
+If the request executes successfully we attempt to unzip the response:
+
+```
+zlib.gunzip(body, function(err, dezipped) {
+```
+
+After the response is unzipped we parse it and extrac
+
+```
+var json = dezipped.toString('utf-8');
+var items = JSON.parse(json).items;
+```
+
+
 
 #### Customizing the connector code
 Refer to [this tutorial](https://developer.ibm.com/clouddataservices/create-your-own-cloud-etl-connector-easy/), outlining how the [SugarCRM connector](https://github.com/ibm-cds-labs/simple-data-pipe-connector-sugarcrm) was implemented.
