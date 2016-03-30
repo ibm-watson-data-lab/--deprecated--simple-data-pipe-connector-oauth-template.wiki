@@ -221,7 +221,15 @@ this.getPassportAuthorizationParams = function() {
 5. Add any custom options required by the service to the ```dataSourcePassportStrategy``` object in the ```getPassportStrategy``` function.
     1. For Stack Overflow we need to add the Key property.
     2. Copy the _Key_ value from the Simple Data Pipe Connector application registered on Stack Apps
-    3. Add a _key_ property with the copied value as follows:
+    3. Add a variable at the top of the _index.js_ file with the copied value:
+
+<pre>
+var dataSourcePassportStrategy = require('passport-stackexchange').Strategy; 
+
+<b>var stackoverflowKey = 'VK4XJN3aq4fa3RXOGDJjPg((';</b>
+</pre>
+    
+    4. Add a _key_ property to the dataSourcePassportStrategy that references the newly created variable:
 
 <pre>
 return new dataSourcePassportStrategy({
@@ -229,7 +237,7 @@ return new dataSourcePassportStrategy({
   clientSecret: pipe.clientSecret,									 // mandatory; oAuth client secret;do not change
   callbackURL: global.getHostUrl() + '/authCallback',		 			 // mandatory; oAuth callback; do not change
   customHeaders: { 'User-Agent': 'Simple Data Pipe demo application'}, // TODO define data source specific strategy options
-  <b>key: 'VK4XJN3aq4fa3RXOGDJjPg(('</b>
+  <b>key: stackoverflowKey</b>
 },
 </pre>
 
@@ -271,12 +279,10 @@ Stack Overflow (or your service).
 ### Provide a list of datasets.
 
 The Simple Data Pipe allows you to provide users with a list of datasets that can be retrieved from the target service.
-For the Stack Overflow connector we are going to provide users a list of popular tags. When the connector is complete a
+For the Stack Overflow connector we are going to provide users with a list of popular tags. When the connector is complete a
 user will be able to select a tag and the connector will retrieve the most popular questions and answers for that tag.
  
-We are going to be using the [request module](https://github.com/request/request) to make HTTP GET requests to Stack Overflow.
- 
-1. Start by adding a dependency to the request module in the _package.json_ file of the new connector:
+1. We are going to be using the [request module](https://github.com/request/request) to make HTTP GET requests to Stack Overflow. Add a dependency to the request module in the _package.json_ file of the new connector:
  
 <pre>
 "dependencies": {
@@ -290,6 +296,10 @@ We are going to be using the [request module](https://github.com/request/request
   "util": "^0.10.3"
 },
 </pre>
+
+2. Open the _lib/index.js_ file and add a reference to the request module:
+
+
 
 #### Customizing the connector code
 Refer to [this tutorial](https://developer.ibm.com/clouddataservices/create-your-own-cloud-etl-connector-easy/), outlining how the [SugarCRM connector](https://github.com/ibm-cds-labs/simple-data-pipe-connector-sugarcrm) was implemented.
