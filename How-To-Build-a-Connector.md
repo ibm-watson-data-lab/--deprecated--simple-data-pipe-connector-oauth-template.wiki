@@ -150,7 +150,7 @@ We are now ready to deploy the Simple Data Pipe with your connector.
 2. Once your Simple Data Pipe has been updated, navigate to your Bluemix dashboard and open the Simple Data Pipe app (typically called **simple-data-pipe**).
 3. Click one of the Routes to launch the Simple Data Pipe application.
 4. Click **Create A New Pipe**
-5. If all went well you should see your new connector under _Type_, similar to the following:
+5. You should now see your new connector under _Type_, similar to the following:
 
 [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss1.png]]
 
@@ -451,10 +451,12 @@ Now that we are populating a list of data sets let's test it from the Simple Dat
 
 5. Click the **Save and continue** button
 
-[[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4.png]]
+    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss5.png]]
 
-Note: Your connector still won't do anything, yet. In the next step we will walk through the process of connecting to 
-Stack Overflow (or your service).
+6. You should now see your data set list, similar to the following:
+
+    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss6.png]]
+
 
 #### Updating README.md
 
