@@ -51,7 +51,7 @@ Follow these steps to fork the connector into your own GitHub repository:
 Rename the new GitHub repository:
 
 1. In the new repository click the **Settings** button.
-2. Under _Settings_ / _Repository name_ enter the new name for your repository. For the Stack Overflow connector we will call it **simple-data-pipe-connector-stackoverflow**.
+2. Under _Settings_ | _Repository name_ enter the new name for your repository. For the Stack Overflow connector we will call it **simple-data-pipe-connector-stackoverflow**.
 3. Click the **Rename** button.
 
 Clone the repository into any folder on your development machine:
@@ -87,7 +87,7 @@ For now we will only change a few properties:
 6. Set _license_ if necessary.
 7. Set _bugs_ | _url_ to Github (or your public) issue tracking system URL in case users of your connector want to share something with you.
 
-Your `package.json` should look similar to the following:
+Your _package.json_ should look similar to the following:
 
 ```json
 {
@@ -98,11 +98,10 @@ Your `package.json` should look similar to the following:
     "type": "git",
     "url": "https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow"
   },
-  "simple_data_pipe" :
-    {
-      "name": "stackoverflow",
-      "service_dependencies" : []
-    },
+  "simple_data_pipe" : {
+    "name": "stackoverflow",
+    "service_dependencies" : []
+  },
   "author": "somebody@some.company",
   "license": "Apache-2.0",
   "bugs": { 
@@ -120,12 +119,12 @@ Before we can deploy the connector to Bluemix we need to edit the user-friendly 
 
 Your code should look similar to the following:
 
-```javascript
+<pre>
 var connectorInfo = {
     id: require('../package.json').simple_data_pipe.name,
-    name: 'Stack Overflow'
+    <b>name: 'Stack Overflow'</b>
 };
-```
+</pre>
 
 ### Register your connector with the Simple Data Pipe
 
@@ -149,12 +148,12 @@ We are now ready to deploy the Simple Data Pipe with your connector.
 
 2. Once your Simple Data Pipe has been updated, navigate to your Bluemix dashboard and open the Simple Data Pipe app (typically called **simple-data-pipe**).
 3. Click one of the Routes to launch the Simple Data Pipe application.
-4. Click **Create A New Pipe**
+4. Click **Create A New Pipe**.
 5. You should now see your new connector under _Type_, similar to the following:
 
 [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss1.png]]
 
-Note: Your connector won't actually do anything, yet, so there is no need to actually finish creating the pipe. If you do create a new pipe you will need to delete it before proceeeding with the rest of the tutorial. You can do so by clicking **Settings** under your data pipe name and then **Delete**.
+Note: Your connector won't actually do anything, yet, so there is no need to actually finish creating the pipe. If you do create the pipe you will need to delete it before proceeeding with the rest of the tutorial. You can do so by clicking **Settings**, under your data pipe name, and then **Delete**.
 
 ### Register and receive OAuth credentials from Stack Overflow
 
@@ -162,14 +161,14 @@ OAuth is an open standard for authorization, commonly used to connect to 3rd par
 To connect to Stack Overflow we need to register an application and receive OAuth credentials.
 The instructions below apply specifically to Stack Overflow, however many services will have similar steps. 
 
-1. To connect to Stack Overflow you will need an account on [stackapps.com](http://stackapps.com/). [Click here](http://stackapps.com/users/join?ssrc=login) to login or create an account.
-2. Go to [http://stackapps.com/](http://stackapps.com/)
+1. To connect to Stack Overflow you will need an account on [Stack Apps](http://stackapps.com/). [Click here](http://stackapps.com/users/join?ssrc=login) to login or create an account.
+2. Go to [http://stackapps.com/](http://stackapps.com/).
 3. Find and click the **Register an application** link. 
-4. In the form, set the _Application Name_ (ex. **Simple Data Pipe Connector**)
-5. Set the _Description_ (ex. **Simple Data Pipe Connector for Stack Overflow**)
-6. Set the _OAuth Domain_ to **mybluemix.net**
-7. Set the _Application Website_ to the Bluemix route for your Simple Data Pipe app (ex. **https://simple-data-pipe-stackoverflow.mybluemix.net/**)
-8. Click the **Register Your Application** button
+4. In the form, set the _Application Name_ (ex. **Simple Data Pipe Connector**).
+5. Set the _Description_ (ex. **Simple Data Pipe Connector for Stack Overflow**).
+6. Set the _OAuth Domain_ to **mybluemix.net**.
+7. Set the _Application Website_ to the Bluemix route for your Simple Data Pipe app (ex. **https://simple-data-pipe-stackoverflow.mybluemix.net/**).
+8. Click the **Register Your Application** button.
 
 [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss2.png]]
 
@@ -182,7 +181,7 @@ After you have registered your application take note of the _Client Id_, _Client
 The Simple Data Pipe SDK makes it easy to connect to 3rd party APIs that use OAuth or other authentication schemes by utilizing [Passport](http://passportjs.org/).
 Passport is authentication middleware for Node.js with a number of strategies available for different 3rd party APIs.
 
-In this example, we will use the [StackExchange](https://github.com/geNAZt/passport-stackexchange) Passport strategy to connect to Stack Overflow.
+In this example, we will use the [Stack Exchange Passport strategy](https://github.com/geNAZt/passport-stackexchange) to connect to Stack Overflow.
 You can find other strategies on the [Passport website](http://passportjs.org/).
 
 1. Start by adding the passport strategy as a dependency in your new connector's package.json file. It should look something like this:
@@ -243,10 +242,10 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
 6. Push your changes to your GitHub account:
 
     ```
-    git add package.json
-    git add lib/index.js
-    git commit -m "Updated passport strategy"
-    git push
+    simple-data-pipe-connector-stackoverflow> git add package.json
+    simple-data-pipe-connector-stackoverflow> git add lib/index.js
+    simple-data-pipe-connector-stackoverflow> git commit -m "Updated passport strategy"
+    simple-data-pipe-connector-stackoverflow> git push
     ```
 
 7. Run ```cf push``` on the Simple Data Pipe to reload the changes and restart your Simple Data Pipe.
