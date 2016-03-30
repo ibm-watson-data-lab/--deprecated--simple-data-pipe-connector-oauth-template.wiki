@@ -1,0 +1,282 @@
+## How to build a Simple Data Pipe connector using starter code
+
+You want to build your own custom connector for the [Simple Data Pipe](https://github.com/ibm-cds-labs/simple-data-pipe)? Great!
+
+>_**Tip:** Before you start, make sure nobody beat you to it, with a look at the [list of existing connectors](https://developer.ibm.com/clouddataservices/simple-data-pipe-connectors/)._
+
+In this tutorial we will build a Simple Data Pipe connector for Stack Overflow.
+The tutorial will walk you step by step through the process of building, registering, deploying, and running your connector inside the [Simple Data Pipe](https://github.com/ibm-cds-labs/simple-data-pipe).
+You can also follow this tutorial to build a connector for other services. 
+
+To build the Stack Overflow connector we will complete the following steps:
+
+1. Ensure all pre-requisites have been satisfied, including a Simple Data Pipe instance running on Bluemix.
+2. Fork an existing connector to your GitHub account.
+3. Customize the connector metadata, such as the name and description.
+4. Register your connector with the Simple Data Pipe.
+5. Register and receive OAuth credentials from Stack Overflow.
+6. Implement authentication in your connector.
+7. Provide a list of datasets or endpoints your connector will make available for replication.
+8. Implement the logic for connecting to and retrieving data from Stack Overflow.
+
+### Pre-requisites
+
+#### Deploy the Simple Data Pipe
+
+Follow the instructions on the [Simple Data Pipe repository](https://github.com/ibm-cds-labs/simple-data-pipe) to **manually deploy** the Simple Data Pipe to Bluemix.
+Note: be sure to follow the instructions for deploying the service **manually**.
+This includes configuring the Cloud Foundry CLI, cloning the repository, and running the ```cf push``` command to push the Simple Data Pipe to your Bluemix account.
+
+#### GitHub Account
+
+This tutorial requires that you have a GitHub account as you will fork an existing GitHub repository to your account.
+Note: the new repository that is created must be made public in order for the Simple Data Pipe to access it on Bluemix.
+
+#### Stack Overflow Account
+
+In order to connect to Stack Overflow you will need a Stack Overflow account. If you are following this tutorial to connect to another service ensure you have the appropriate access required for that service.
+
+### Fork an existing connector
+
+To build the Stack Overflow connector we are going to start with the [Simple Data Pipe connector OAuth boilerplate](https://github.com/ibm-cds-labs/simple-data-pipe-connector-oauth-template).
+
+>_**Tip:** You can start with any existing connector as your baseline. You can find a list of existing connectors [here](https://developer.ibm.com/clouddataservices/simple-data-pipe-connectors/)._
+
+Follow these steps to fork the connector into your own GitHub repository:
+
+1. Go to the [Simple Data Pipe connector OAuth boilerplate](https://github.com/ibm-cds-labs/simple-data-pipe-connector-oauth-template) GitHub repository (or the connector that you would like to use as your baseline).
+2. Click the **Fork** button
+3. If prompted, choose the GitHub account you would like to fork to.
+
+Rename the new GitHub repository:
+
+1. In the new repository click the **Settings** button.
+2. Under _Settings_ / _Repository name_ enter the new name for your repository. For the Stack Overflow connector we will call it **simple-data-pipe-connector-stackoverflow**.
+3. Click the **Rename** button.
+
+Clone your new repository to your development machine.
+
+1. Clone the repository into any folder on your development machine:
+
+```git clone https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow```
+
+If you are unsure how to clone a GitHub repository you can find instructions [here](https://help.github.com/articles/cloning-a-repository/).
+
+On your development machine you should now have a folder structure similar to the following:
+
+```
+simple-data-pipe-connector-stackoverflow/
+  lib/
+    index.js
+  sample_data/
+    ...
+  LICENSE
+  package.json
+  README.md
+```
+
+### Customize your connector metadata
+
+To identify a module as a connector and understand its dependencies, the Simple Data Pipe application parses your _package.json_ file.
+Refer to the _package.json_ file in the [Simple Data Pipe connector OAuth boilerplate](https://github.com/ibm-cds-labs/simple-data-pipe-connector-oauth-template) for a detailed description of each property.
+For now we will only change a few properties:
+
+1. Open the _package.json_ file in your favorite text editor or IDE.
+2. Set _name_ to the name of your new GitHub repository (for Stack Overflow we'll use **simple-data-pipe-connector-stackoverflow**).
+3. Set _description_ to a user friendly description of the connector (ex. **Simple Data Pipe connector for Stack Overflow**).
+4. Set _repository_ \ _url_ to your new GitHub repository (ex. **https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow**). 
+5. Set _author_ to your email address or contact information. 
+6. Set _license_ if necessary.
+7. Set _bugs_ \ _url_ to Github (or your public) issue tracking system URL in case users of your connector want to share something with you.
+
+Your `package.json` should look similar to the following:
+
+```json
+{
+  "name": "simple-data-pipe-connector-stackoverflow",
+  "version": "0.0.1",
+  "description": "Simple Data Pipe connector for Stack Overflow",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow"
+  },
+  "simple_data_pipe" :
+    {
+      "name": "stackoverflow",
+      "service_dependencies" : []
+    },
+  "author": "somebody@some.company",
+  "license": "Apache-2.0",
+  "bugs": { 
+    "url" : "https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow/issues"
+  },
+  "...": "..."
+}
+```
+
+Before we can deploy the connector to Bluemix we need to edit the user-friendly name used to identify the connector in the Simple Data Pipe.
+ 
+1. Open the _index.js_ file under the _lib_ folder.
+2. Search for ```var connectorInfo```
+3. Set the _name_ to a user-friendly name (ex. **Stack Overflow**).
+
+Your code should look similar to the following:
+
+```javascript
+var connectorInfo = {
+    id: require('../package.json').simple_data_pipe.name,
+    name: 'Stack Overflow'
+};
+```
+
+### Register your connector with the Simple Data Pipe
+
+We are almost ready to run your connector (even though it doesn't do anything, yet!). To run your connector we first have to register it with the Simple Data Pipe:
+
+1. When you deployed the Simple Data Pipe to Bluemix you should have followed the instructions to **manually** deploy it, including cloning the Simple Data repository. If you did not follow these steps, or do not have a local copy of the Simple Data Pipe [click here](https://github.com/ibm-cds-labs/simple-data-pipe) and follow the instructions for **manually** deploying the Simple Data Pipe to Bluemix.
+2. Open the _package.json_ file in your local Simple Data Pipe directory.
+3. Add a dependency to your new connector repository to the _package.json_ file similar to the following:
+
+```json
+"simple-data-pipe-connector-stackoverflow": "https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow"
+```
+
+Checkpoint: **Run the Simple Data Pipe to see your connector**
+
+We are now ready to deploy the Simple Data Pipe with your connector.
+
+1. Issue the ```cf push``` command from the Cloud Foundry CLI:
+
+```simple-data-pipe> cf push```
+
+2. Once your Simple Data Pipe has been updated, navigate to your Bluemix dashboard and open the Simple Data Pipe app (typically called **simple-data-pipe**).
+3. Click one of the Routes to launch the Simple Data Pipe application.
+4. Click **Create A New Pipe**
+5. If all went well you should see your new connector under _Type_, similar to the following:
+
+[SCREENSHOT HERE]
+
+Note: Your connector won't actually do anything, yet, so there is no need to actually create a new pipe. If you do create a new pipe you will need to delete it later. You can do so by clicking **Settings** under your data pipe name and then **Delete**.
+
+### Register and receive OAuth credentials from Stack Overflow
+
+OAuth is an open standard for authorization, commonly used to connect to 3rd party APIs, such as Stack Overflow. 
+To connect to Stack Overflow we need to register an application and receive OAuth credentials.
+The instructions below apply specifically to Stack Overflow, however many services will have similar steps. 
+
+1. To connect to Stack Overflow you will need an account on [stackapps.com](http://stackapps.com/). [Click here](http://stackapps.com/users/join?ssrc=login) to login or create an account.
+2. Go to [http://stackapps.com/](http://stackapps.com/)
+3. Find and click the **Register an application** link. 
+4. In the form, set the _Application Name_ (ex. **Simple Data Pipe Connector**)
+5. Set the _Description_ (ex. **Simple Data Pipe Connector for Stack Overflow**)
+6. Set the _OAuth Domain_ to **mybluemix.net**
+7. Set the _Application Website_ to the Bluemix route for your Simple Data Pipe app (ex. **https://simple-data-pipe-stackoverflow.mybluemix.net/**)
+8. Click the **Register Your Application** button
+
+Take note of the _Client Id_ and _Client Secret_ as you will use those in the next step to configure authentication for your connector.
+
+[SCREENSHOT HERE]
+
+#### Implement authentication in your connector
+
+The Simple Data Pipe SDK makes it easy to connect to 3rd party APIs that use OAuth or other authentication schemes by utilizing [Passport](http://passportjs.org/).
+Passport is authentication middleware for Node.js with a number of strategies available for different 3rd party APIs.
+
+In this example, we will use the [StackExchange](https://github.com/geNAZt/passport-stackexchange) Passport strategy to connect to Stack Overflow.
+You can find other strategies on the [Passport website](http://passportjs.org/).
+
+1. Start by adding the passport strategy as a dependency in your new connector's package.json file. It should look something like this:
+
+```json
+"dependencies": {
+  "bluemix-helper-config": "^0.1.13",
+  "fs": "0.0.2",
+  "lodash": "^4.3.0",
+  **"passport-stackexchange": "https://github.com/geNAZt/passport-stackexchange",**
+  "path": "^0.12.7",
+  "simple-data-pipe-sdk": "git://github.com/ibm-cds-labs/simple-data-pipe-sdk.git#pp_validation",
+  "util": "^0.10.3"
+},
+```
+
+2. From the command-line run ```npm install``` in the root of your connector project (i.e. **simple-data-pipe-connector-stackoverflow**) to install the Passport dependency:
+
+```simple-data-pipe-connector-stackoverflow> npm install```
+
+3. Update the connector to use the Passport strategy:
+    1. Open the _lib/index.js_ file.
+    2. Find and update the ```dataSourcePassportStrategy``` variable. It should look similar to the following:
+
+```var dataSourcePassportStrategy = require('passport-stackexchange').Strategy;``` 
+
+4. Add any authorization parameters required by the service to the ```getPassportAuthorizationParams``` function. Stack Overflow does not require any custom parameters, so the code will look like this:
+
+```
+this.getPassportAuthorizationParams = function() {
+  // no options required by default	
+  return {};
+}; // getPassportAuthorizationParams
+```
+
+5. Add any custom options required by the service to the ```dataSourcePassportStrategy``` object in the ```getPassportStrategy``` function.
+    1. For Stack Overflow we need to add the Key property.
+    2. Copy the _Key_ value from the Simple Data Pipe Connector application registered on Stack Apps
+    3. Add a _key_ property with the copied value as follows:
+
+```
+return new dataSourcePassportStrategy({
+  clientID: pipe.clientId,											 // mandatory; oAuth client id; do not change
+  clientSecret: pipe.clientSecret,									 // mandatory; oAuth client secret;do not change
+  callbackURL: global.getHostUrl() + '/authCallback',		 			 // mandatory; oAuth callback; do not change
+  customHeaders: { 'User-Agent': 'Simple Data Pipe demo application'}, // TODO define data source specific strategy options
+  **key: 'VK4XJN3aq4fa3RXOGDJjPg(('**
+},
+```
+
+6. Push your changes to your GitHub account:
+
+```
+git add package.json
+git add lib/index.js
+git commit -m"Updated passport strategy"
+git push
+```
+
+6. Run ```cf push``` on the Simple Data Pipe to reload the changes and restart your Simple Data Pipe.
+
+```simple-data-pipe> cf push```
+
+Checkpoint: **Run the Simple Data Pipe**
+
+Now that we have OAuth credentials and we have made the appropriate updates to our connector we can test authentication support for our connector from the Simple Data Pipe application.
+
+1. Issue the ```cf push``` command from the Cloud Foundry CLI:
+
+```simple-data-pipe> cf push```
+
+2. Open the Simple Data Pipe app (ex. https://simple-data-pipe-stackoverflow.mybluemix.net/).
+3. Click **Create A New Pipe**
+4. Under _Type_ select **Stack Overflow** (or the name of your connector)
+5. Under _Name_ enter a unique name for this pipe (ex. *stackoverflow**)
+6. Click the **Save and continue** buton
+7. In the Connect screen, under _Consumer key_ enter the _Client Id_ for the application you registered with Stack Overflow, or other service.
+8. Under _Consumer secret_ enter the _Client Secret_ for the application you registered with Stack Overflow, or other service.
+9. Click the **Connect to Service** button (ex. **Connect to Stack Overflow**)
+
+[SCREENSHOT HERE]
+
+Note: Your connector won't actually do anything, yet, so there is no need to actually create a new pipe. If you do create a new pipe you will need to delete it later. You can do so by clicking **Settings** under your data pipe name and then **Delete**.
+
+
+#### Customizing the connector code
+Refer to [this tutorial](https://developer.ibm.com/clouddataservices/create-your-own-cloud-etl-connector-easy/), outlining how the [SugarCRM connector](https://github.com/ibm-cds-labs/simple-data-pipe-connector-sugarcrm) was implemented.
+
+#### Updating README.md
+
+The connector's `README.md` main purpose is to guide Simple Data Pipe users through the connector deployment process: 
+ * Verify that the stated pre-requisites can be met.
+ * Deploy the Simple Data Pipe application.
+ * Provision Bluemix services that are required by the connector.
+ * If required, outline how to configure OAuth access in the cloud data source.
+
+The starter code contains README.md files that you can customize as needed.
