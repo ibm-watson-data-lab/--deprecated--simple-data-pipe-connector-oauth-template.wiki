@@ -318,6 +318,7 @@ user will be able to select a tag and the connector will retrieve the most popul
 5. The OAuth boilerplate connector (which we used as our baseline for the Stack Overflow connector) defines a function called ```getSampleDataSetList```.
 Find the ```getSampleDataSetList``` function and replace the entire function with the following (we will walk through the code below):
 
+    <pre>
     /*
      * This function retrieves a list of popular tags from Stack Overflow 
      * @param {Object} pipe - Data pipe configuration
@@ -376,6 +377,7 @@ Find the ```getSampleDataSetList``` function and replace the entire function wit
         }); // request.get
     
     }; // getSampleDataSetList
+    </pre>
 
 The function stats by declaring authentication parameters to use with the HTTP request.
 Stack Overflow requires that the access token and app key be included as parameters.
