@@ -373,7 +373,7 @@ Find the ```getSampleDataSetList``` function and replace the entire function wit
     }; // getSampleDataSetList
     </pre>
 
-The function stats by declaring authentication parameters to use with the HTTP request.
+The function starts by declaring authentication parameters to use with the HTTP request.
 Stack Overflow requires that the access token and app key be included as parameters.
 Here we are using the ```accessToken``` associated with the pipe (this was retrieved and saved by the connector) and the ```stackoverflowKey``` we defined earlier.
 Other services may handle authentication differently. Refer to the documentation for the service you are working with.
@@ -425,7 +425,7 @@ _.forEach(items, function (item) {
     });
 });
 ```
-Finally, we attach the dataSets to the pipe configuration to be displayed to the user and call done:
+Finally, we attach the ```dataSets``` array to the pipe configuration to be displayed to the user and return:
 
 ```
 // attach the dataSets to the data pipe configuration
