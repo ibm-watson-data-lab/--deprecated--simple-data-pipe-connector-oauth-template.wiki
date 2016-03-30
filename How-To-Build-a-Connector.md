@@ -154,7 +154,7 @@ We are now ready to deploy the Simple Data Pipe with your connector.
 
 [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss1.png]]
 
-Note: Your connector won't actually do anything, yet, so there is no need to actually create a new pipe. If you do create a new pipe you will need to delete it before proceeeding with the rest of the tutorial. You can do so by clicking **Settings** under your data pipe name and then **Delete**.
+Note: Your connector won't actually do anything, yet, so there is no need to actually finish creating the pipe. If you do create a new pipe you will need to delete it before proceeeding with the rest of the tutorial. You can do so by clicking **Settings** under your data pipe name and then **Delete**.
 
 ### Register and receive OAuth credentials from Stack Overflow
 
@@ -171,9 +171,11 @@ The instructions below apply specifically to Stack Overflow, however many servic
 7. Set the _Application Website_ to the Bluemix route for your Simple Data Pipe app (ex. **https://simple-data-pipe-stackoverflow.mybluemix.net/**)
 8. Click the **Register Your Application** button
 
-Take note of the _Client Id_, _Client Secret_, and _Key_ as you will use this information in the next step to configure authentication for your connector.
+[[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss2.png]]
 
-[SCREENSHOT HERE]
+After you have registered your application take note of the _Client Id_, _Client Secret_, and _Key_ as you will use this information in the next step to configure authentication for your connector.
+
+[[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss3.png]]
 
 #### Implement authentication in your connector
 
