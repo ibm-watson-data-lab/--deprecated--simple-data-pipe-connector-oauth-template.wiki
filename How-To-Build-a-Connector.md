@@ -261,13 +261,13 @@ Now that we have OAuth credentials and we have made the appropriate updates to o
     ```simple-data-pipe> cf push```
 
 2. Open the Simple Data Pipe app (ex. https://simple-data-pipe-stackoverflow.mybluemix.net/).
-3. Click **Create A New Pipe**
-4. Under _Type_ select **Stack Overflow** (or the name of your connector)
-5. Under _Name_ enter a unique name for this pipe (ex. **stackoverflow**)
-6. Click the **Save and continue** buton
+3. Click **Create A New Pipe**.
+4. Under _Type_ select **Stack Overflow** (or the name of your connector).
+5. Under _Name_ enter a unique name for this pipe (ex. **stackoverflow**).
+6. Click the **Save and continue** button.
 7. In the Connect screen, under _Consumer key_ enter the _Client Id_ for the application you registered with Stack Overflow, or other service.
 8. Under _Consumer secret_ enter the _Client Secret_ for the application you registered with Stack Overflow, or other service.
-9. Click the **Connect to Service** button (ex. **Connect to Stack Overflow**)
+9. Click the **Connect to Service** button (ex. **Connect to Stack Overflow**).
 
 [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4.png]]
 
@@ -294,8 +294,13 @@ user will be able to select a tag and the connector will retrieve the most popul
       "util": "^0.10.3"
     },
     </pre>
+    
+2. From the command-line run ```npm install``` to install the request dependency:
+    
+    ```simple-data-pipe-connector-stackoverflow> npm install```
 
-2. Open the _lib/index.js_ file and add a reference to the request module at the top of the file:
+
+3. Open the _lib/index.js_ file and add a reference to the request module at the top of the file:
 
     <pre>
     var stackoverflowKey = 'VK4XJN3aq4fa3RXOGDJjPg((';
@@ -303,7 +308,7 @@ user will be able to select a tag and the connector will retrieve the most popul
     <b>var request = require('request');</b>
     </pre>
 
-3. Stack Overflow uses gzip to compress responses. We will use the zlib library to decompress the data. Add a reference to the zlib module after the request module: 
+4. Stack Overflow uses gzip to compress responses. We will use the zlib library to decompress the data. Add a reference to the zlib module after the request module: 
 
     <pre>
     var request = require('request');
