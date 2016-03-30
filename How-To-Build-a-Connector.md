@@ -315,7 +315,7 @@ user will be able to select a tag and the connector will retrieve the most popul
     <b>var zlib = require('zlib');</b>
     </pre>
 
-The OAuth boilerplate connector (which we used as our baseline for the Stack Overflow connector) defines a function called ```getSampleDataSetList```.
+5. The OAuth boilerplate connector (which we used as our baseline for the Stack Overflow connector) defines a function called ```getSampleDataSetList```.
 Find the ```getSampleDataSetList``` function and replace the entire function with the following (we will walk through the code below):
 
     /*
