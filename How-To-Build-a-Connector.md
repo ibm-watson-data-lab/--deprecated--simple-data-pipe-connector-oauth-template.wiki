@@ -446,10 +446,7 @@ Now that we are populating a list of data sets let's test it from the Simple Dat
 2. Open the Simple Data Pipe app (ex. https://simple-data-pipe-stackoverflow.mybluemix.net/).
 3. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
 4. Click the **Connect to Service** button (ex. **Connect to Stack Overflow**)
-
-    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4.png]]
-
-5. Click the **Save and continue** button
+5. Click the **Save and continue** button:
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss5.png]]
 
