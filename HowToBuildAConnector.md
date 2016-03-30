@@ -221,15 +221,14 @@ this.getPassportAuthorizationParams = function() {
 5. Add any custom options required by the service to the ```dataSourcePassportStrategy``` object in the ```getPassportStrategy``` function.
     1. For Stack Overflow we need to add the Key property.
     2. Copy the _Key_ value from the Simple Data Pipe Connector application registered on Stack Apps
-    3. Add a variable at the top of the _index.js_ file with the copied value:
+    3. Add a variable at the top of the _index.js_ file with the copied value.
+    4. Then add a _key_ property to the dataSourcePassportStrategy that references the newly created variable:
 
 <pre>
 var dataSourcePassportStrategy = require('passport-stackexchange').Strategy; 
 
 <b>var stackoverflowKey = 'VK4XJN3aq4fa3RXOGDJjPg((';</b>
 </pre>
-    
-    4. Add a _key_ property to the dataSourcePassportStrategy that references the newly created variable:
 
 <pre>
 return new dataSourcePassportStrategy({
