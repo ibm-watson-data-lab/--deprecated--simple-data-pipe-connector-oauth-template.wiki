@@ -279,7 +279,7 @@ Stack Overflow (or your service).
 
 The Simple Data Pipe allows you to provide users with a list of datasets that can be retrieved from the target service.
 For the Stack Overflow connector we are going to provide users with a list of popular tags. When the connector is complete a
-user will be able to select a tag and the connector will retrieve the most popular questions and answers for that tag.
+user will be able to select a tag and the connector will retrieve the most popular questions for that tag.
  
 1. We are going to be using the [request module](https://github.com/request/request) to make HTTP GET requests to Stack Overflow. Add a dependency to the request module in the _package.json_ file of the new connector:
  
@@ -326,7 +326,10 @@ Find the ```getSampleDataSetList``` function and replace the entire function wit
         var authParams = '&access_token=' + encodeURIComponent(pipe.oAuth.accessToken);
         authParams += "&key="  + encodeURIComponent(stackoverflowKey);
         
-        var url = 'https://api.stackexchange.com/2.2/tags?order=desc&sort=popular&site=stackoverflow' + authParams;
+        var url = 'https://api.stackexchange.com';
+        url += '/2.2/tags'
+        url += '?order=desc&sort=popular&site=stackoverflow';
+        url += authParams;
         var requestOptions = {
             url : url,
             encoding: null
@@ -356,22 +359,12 @@ Find the ```getSampleDataSetList``` function and replace the entire function wit
                         name: item.name,
                         label: item.name
                     });
-                    console.log(item.name);
                 });
                 
-                // sort list by display label and attach to the data pipe configuration; if present, the ALL_DATA option should be displayed first
-                pipe.tables = dataSets.sort(function (dataSet1, dataSet2) {
-                    if(! dataSet1.label)	{ // ALL_DATA (only property labelPlural is defined)
-                        return -1;
-                    }
-                    if(! dataSet2.label) {// ALL_DATA (only property labelPlural is defined)
-                        return 1;
-                    }
-                    return dataSet1.label.localeCompare(dataSet2.label);
-                });
+                // attach the dataSets to the data pipe configuration
+                pipe.tables = dataSets;
                 
-                // invoke callback and pass along the updated data pipe configuration, which now includes a list of reddit data sets the user
-                // gets to choose from.
+                // invoke callback and pass along the updated data pipe configuration, which now includes a list of data sets the user gets to choose from.
                 return done(null, pipe);
             
             }); // zlib.gunzip
@@ -380,9 +373,8 @@ Find the ```getSampleDataSetList``` function and replace the entire function wit
     
     }; // getSampleDataSetList
 
-Let's walk through this function:
-
-Stack Overflow requires that the access token and app key be included as GET parameters with each request.
+The function stats by declaring authentication parameters to use with the HTTP request.
+Stack Overflow requires that the access token and app key be included as parameters.
 Here we are using the ```accessToken``` associated with the pipe (this was retrieved and saved by the connector) and the ```stackoverflowKey``` we defined earlier.
 Other services may handle authentication differently. Refer to the documentation for the service you are working with.
 
@@ -391,11 +383,13 @@ var authParams = '&access_token=' + encodeURIComponent(pipe.oAuth.accessToken);
 authParams += "&key="  + encodeURIComponent(stackoverflowKey);
 ```
 
-After declaring the ```authParams``` we issue the request to Stack Overflow to retrieve popular tags.
-The URI to access this API is  **/2.2/tags**.
+After declaring the ```authParams``` we build the URL to retrieve popular tags and issue the request to Stack Overflow.
 
 <pre>
-var url = 'https://api.stackexchange.com/2.2/tags?order=desc&sort=popular&site=stackoverflow' + authParams;
+var url = 'https://api.stackexchange.com';
+url += '/2.2/tags'
+url += '?order=desc&sort=popular&site=stackoverflow';
+url += authParams;       
 var requestOptions = {
     url : url,
     encoding: null
@@ -405,19 +399,62 @@ var requestOptions = {
 request.get(requestOptions, function(err, response, body) {
 </pre>
 
-If the request executes successfully we attempt to unzip the response:
+If the request executes successfully we attempt to unzip the response (remember, all response from Stack Overflow are compressed using gzip. Other services may or may not support this):
 
 ```
 zlib.gunzip(body, function(err, dezipped) {
 ```
 
-After the response is unzipped we parse it and extrac
+After the response is unzipped we parse it into a an object and access the items array on the object.
+For more information on the format of the objects received from the Stack Overflow API [click here](https://api.stackexchange.com/docs/wrapper).
 
 ```
 var json = dezipped.toString('utf-8');
 var items = JSON.parse(json).items;
 ```
 
+The items array will contain a list of tags. These tags will be used as data sets.
+In the following code snippet we create the ```dataSets``` array and populate it with the tags:
+ 
+```
+var dataSets = [];
+_.forEach(items, function (item) {
+    dataSets.push({
+        name: item.name,
+        label: item.name
+    });
+});
+```
+Finally, we attach the dataSets to the pipe configuration to be displayed to the user and call done:
+
+```
+// attach the dataSets to the data pipe configuration
+pipe.tables = dataSets;
+
+// invoke callback and pass along the updated data pipe configuration, which now includes a list of data sets the user gets to choose from.
+return done(null, pipe);
+```
+
+Checkpoint: **Run the Simple Data Pipe**.
+
+Now that we are populating a list of data sets let's test it from the Simple Data Pipe application.
+
+1. Issue the ```cf push``` command from the Cloud Foundry CLI:
+
+    ```simple-data-pipe> cf push```
+
+2. Open the Simple Data Pipe app (ex. https://simple-data-pipe-stackoverflow.mybluemix.net/).
+3. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
+4. Click the **Connect to Service** button (ex. **Connect to Stack Overflow**)
+
+    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4.png]]
+
+5. Click the **Save and continue** button
+
+[[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4.png]]
+
+Note: Your connector still won't do anything, yet. In the next step we will walk through the process of connecting to 
+Stack Overflow (or your service).
 
 #### Updating README.md
 

@@ -1,3 +1,9 @@
 # IDEA
 *.iml
 .idea
+
+# DS_STORE
+.DS_STORE
+
+# Pixelmator
+*.pxmx
