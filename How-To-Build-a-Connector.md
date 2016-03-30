@@ -319,15 +319,9 @@ user will be able to select a tag and the connector will retrieve the most popul
 Find the ```getSampleDataSetList``` function and replace the entire function with the following (we will walk through the code below):
 
     <pre>
-    /*
-     * This function retrieves a list of popular tags from Stack Overflow 
-     * @param {Object} pipe - Data pipe configuration
-     * @param {callback} done - invoke after processing is complete or has resulted in an error; parameters (err, updated_pipe_configuration)
-     * @return list of data sets (also referred to as tables for legacy reasons) from which the user can choose from
-     */
-    this.getSampleDataSetList = function(pipe, done){
+    this.getSampleDataSetList = function(pipe, done) {
         
-        // auth params required to connecto to Stack Overflow 
+        // auth params required to connector to Stack Overflow 
         var authParams = '&access_token=' + encodeURIComponent(pipe.oAuth.accessToken);
         authParams += "&key="  + encodeURIComponent(stackoverflowKey);
         
