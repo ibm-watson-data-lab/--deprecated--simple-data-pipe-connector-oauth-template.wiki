@@ -309,10 +309,9 @@ user will be able to select a tag and the connector will retrieve the most popul
     <b>var zlib = require('zlib');</b>
     </pre>
 
-The OAuth boilerplate connector (which we used as our baseline to build the Stack Overflow connector) defines a function called ```getSampleDataSetList```.
+The OAuth boilerplate connector (which we used as our baseline for the Stack Overflow connector) defines a function called ```getSampleDataSetList```.
 Find the ```getSampleDataSetList``` function and replace the entire function with the following:
 
-    <pre>
     /*
      * This function retrieves a list of popular tags from Stack Overflow 
      * @param {Object} pipe - Data pipe configuration
@@ -376,7 +375,6 @@ Find the ```getSampleDataSetList``` function and replace the entire function wit
         }); // request.get
     
     }; // getSampleDataSetList
-    </pre>
 
 #### Customizing the connector code
 Refer to [this tutorial](https://developer.ibm.com/clouddataservices/create-your-own-cloud-etl-connector-easy/), outlining how the [SugarCRM connector](https://github.com/ibm-cds-labs/simple-data-pipe-connector-sugarcrm) was implemented.
