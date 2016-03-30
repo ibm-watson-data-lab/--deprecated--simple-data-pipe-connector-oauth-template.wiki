@@ -139,7 +139,7 @@ We are almost ready to run your connector (even though it doesn't do anything, y
 "simple-data-pipe-connector-stackoverflow": "https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow"
 ```
 
-Checkpoint: **Run the Simple Data Pipe to see your connector**.
+Checkpoint: **Run the Simple Data Pipe**.
 
 We are now ready to deploy the Simple Data Pipe with your connector.
 
@@ -251,7 +251,7 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
 
     ```simple-data-pipe> cf push```
 
-Checkpoint: **Run the Simple Data Pipe**
+Checkpoint: **Run the Simple Data Pipe**.
 
 Now that we have OAuth credentials and we have made the appropriate updates to our connector we can test authentication support for our connector from the Simple Data Pipe application.
 
@@ -262,7 +262,7 @@ Now that we have OAuth credentials and we have made the appropriate updates to o
 2. Open the Simple Data Pipe app (ex. https://simple-data-pipe-stackoverflow.mybluemix.net/).
 3. Click **Create A New Pipe**
 4. Under _Type_ select **Stack Overflow** (or the name of your connector)
-5. Under _Name_ enter a unique name for this pipe (ex. *stackoverflow**)
+5. Under _Name_ enter a unique name for this pipe (ex. **stackoverflow**)
 6. Click the **Save and continue** buton
 7. In the Connect screen, under _Consumer key_ enter the _Client Id_ for the application you registered with Stack Overflow, or other service.
 8. Under _Consumer secret_ enter the _Client Secret_ for the application you registered with Stack Overflow, or other service.
@@ -270,7 +270,7 @@ Now that we have OAuth credentials and we have made the appropriate updates to o
 
 [SCREENSHOT HERE]
 
-Note: Your connector still won't do anything, yet. In the next step we will start walk through the process of connecting to 
+Note: Your connector still won't do anything, yet. In the next step we will walk through the process of connecting to 
 Stack Overflow (or your service).
 
 ### Provide a list of datasets.
@@ -281,102 +281,102 @@ user will be able to select a tag and the connector will retrieve the most popul
  
 1. We are going to be using the [request module](https://github.com/request/request) to make HTTP GET requests to Stack Overflow. Add a dependency to the request module in the _package.json_ file of the new connector:
  
-<pre>
-"dependencies": {
-  "bluemix-helper-config": "^0.1.13",
-  "fs": "0.0.2",
-  "lodash": "^4.3.0",
-  "path": "^0.12.7",
-  "passport-stackexchange": "https://github.com/geNAZt/passport-stackexchange",
-  <b>"request": "^2.69.0",</b>
-  "simple-data-pipe-sdk": "git://github.com/ibm-cds-labs/simple-data-pipe-sdk.git",
-  "util": "^0.10.3"
-},
-</pre>
+    <pre>
+    "dependencies": {
+      "bluemix-helper-config": "^0.1.13",
+      "fs": "0.0.2",
+      "lodash": "^4.3.0",
+      "path": "^0.12.7",
+      "passport-stackexchange": "https://github.com/geNAZt/passport-stackexchange",
+      <b>"request": "^2.69.0",</b>
+      "simple-data-pipe-sdk": "git://github.com/ibm-cds-labs/simple-data-pipe-sdk.git",
+      "util": "^0.10.3"
+    },
+    </pre>
 
 2. Open the _lib/index.js_ file and add a reference to the request module at the top of the file:
 
-<pre>
-var stackoverflowKey = 'VK4XJN3aq4fa3RXOGDJjPg((';
-
-<b>var request = require('request');</b>
-</pre>
+    <pre>
+    var stackoverflowKey = 'VK4XJN3aq4fa3RXOGDJjPg((';
+    
+    <b>var request = require('request');</b>
+    </pre>
 
 3. Stack Overflow uses gzip to compress responses. We will use the zlib library to decompress the data. Add a reference to the zlib module after the request module: 
 
-<pre>
-var request = require('request');
-<b>var zlib = require('zlib');</b>
-</pre>
+    <pre>
+    var request = require('request');
+    <b>var zlib = require('zlib');</b>
+    </pre>
 
 The OAuth boilerplate connector (which we used as our baseline to build the Stack Overflow connector) defines a function called ```getSampleDataSetList```.
 Find the ```getSampleDataSetList``` function and replace the entire function with the following:
 
-<pre>
-/*
- * This function retrieves a list of popular tags from Stack Overflow 
- * @param {Object} pipe - Data pipe configuration
- * @param {callback} done - invoke after processing is complete or has resulted in an error; parameters (err, updated_pipe_configuration)
- * @return list of data sets (also referred to as tables for legacy reasons) from which the user can choose from
- */
-this.getSampleDataSetList = function(pipe, done){
-    
-    // auth params required to connecto to Stack Overflow 
-    var authParams = '&access_token=' + encodeURIComponent('HnQXemNNAe8SrWia50H(Og))');
-    authParams += "&key="  + encodeURIComponent('VK4XJN3aq4fa3RXOGDJjPg((');
-    var requestOptions = {
-        url : 'https://api.stackexchange.com/2.2/tags?order=desc&sort=popular&site=stackoverflow' + authParams,
-        encoding: null
-    };
-    
-    // submit a request to Stack Overflow to retrieve popular tags 
-    request.get(requestOptions, function(err, response, body) {
-        if(err) {
-            // there was a problem with the request; abort processing
-            // by calling the callback and passing along an error message
-            return done('Fetch request err: ' + err, null);
-        }
-        // unzip the response
-        zlib.gunzip(body, function(err, dezipped) {
+    <pre>
+    /*
+     * This function retrieves a list of popular tags from Stack Overflow 
+     * @param {Object} pipe - Data pipe configuration
+     * @param {callback} done - invoke after processing is complete or has resulted in an error; parameters (err, updated_pipe_configuration)
+     * @return list of data sets (also referred to as tables for legacy reasons) from which the user can choose from
+     */
+    this.getSampleDataSetList = function(pipe, done){
+        
+        // auth params required to connecto to Stack Overflow 
+        var authParams = '&access_token=' + encodeURIComponent('HnQXemNNAe8SrWia50H(Og))');
+        authParams += "&key="  + encodeURIComponent('VK4XJN3aq4fa3RXOGDJjPg((');
+        var requestOptions = {
+            url : 'https://api.stackexchange.com/2.2/tags?order=desc&sort=popular&site=stackoverflow' + authParams,
+            encoding: null
+        };
+        
+        // submit a request to Stack Overflow to retrieve popular tags 
+        request.get(requestOptions, function(err, response, body) {
             if(err) {
                 // there was a problem with the request; abort processing
                 // by calling the callback and passing along an error message
                 return done('Fetch request err: ' + err, null);
             }
-            
-            // get and parse the json response
-            var json = dezipped.toString('utf-8');
-            var items = JSON.parse(json).items;
-            var dataSets = [];
-            _.forEach(items, function (item) {
-                dataSets.push({
-                    name: item.name,
-                    label: item.name
+            // unzip the response
+            zlib.gunzip(body, function(err, dezipped) {
+                if(err) {
+                    // there was a problem with the request; abort processing
+                    // by calling the callback and passing along an error message
+                    return done('Fetch request err: ' + err, null);
+                }
+                
+                // get and parse the json response
+                var json = dezipped.toString('utf-8');
+                var items = JSON.parse(json).items;
+                var dataSets = [];
+                _.forEach(items, function (item) {
+                    dataSets.push({
+                        name: item.name,
+                        label: item.name
+                    });
+                    console.log(item.name);
                 });
-                console.log(item.name);
-            });
+                
+                // sort list by display label and attach to the data pipe configuration; if present, the ALL_DATA option should be displayed first
+                pipe.tables = dataSets.sort(function (dataSet1, dataSet2) {
+                    if(! dataSet1.label)	{ // ALL_DATA (only property labelPlural is defined)
+                        return -1;
+                    }
+                    if(! dataSet2.label) {// ALL_DATA (only property labelPlural is defined)
+                        return 1;
+                    }
+                    return dataSet1.label.localeCompare(dataSet2.label);
+                });
+                
+                // invoke callback and pass along the updated data pipe configuration, which now includes a list of reddit data sets the user
+                // gets to choose from.
+                return done(null, pipe);
             
-            // sort list by display label and attach to the data pipe configuration; if present, the ALL_DATA option should be displayed first
-            pipe.tables = dataSets.sort(function (dataSet1, dataSet2) {
-                if(! dataSet1.label)	{ // ALL_DATA (only property labelPlural is defined)
-                    return -1;
-                }
-                if(! dataSet2.label) {// ALL_DATA (only property labelPlural is defined)
-                    return 1;
-                }
-                return dataSet1.label.localeCompare(dataSet2.label);
-            });
-            
-            // invoke callback and pass along the updated data pipe configuration, which now includes a list of reddit data sets the user
-            // gets to choose from.
-            return done(null, pipe);
+            }); // zlib.gunzip
         
-        }); // zlib.gunzip
+        }); // request.get
     
-    }); // request.get
-
-}; // getSampleDataSetList
-</pre>
+    }; // getSampleDataSetList
+    </pre>
 
 #### Customizing the connector code
 Refer to [this tutorial](https://developer.ibm.com/clouddataservices/create-your-own-cloud-etl-connector-easy/), outlining how the [SugarCRM connector](https://github.com/ibm-cds-labs/simple-data-pipe-connector-sugarcrm) was implemented.
