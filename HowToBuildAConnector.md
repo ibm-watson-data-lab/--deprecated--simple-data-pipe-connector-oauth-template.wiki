@@ -139,7 +139,7 @@ We are almost ready to run your connector (even though it doesn't do anything, y
 "simple-data-pipe-connector-stackoverflow": "https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow"
 ```
 
-Checkpoint: **Run the Simple Data Pipe to see your connector**
+Checkpoint: **Run the Simple Data Pipe to see your connector**.
 
 We are now ready to deploy the Simple Data Pipe with your connector.
 
@@ -185,17 +185,17 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
 
 1. Start by adding the passport strategy as a dependency in your new connector's package.json file. It should look something like this:
 
-<pre>
-"dependencies": {
-  "bluemix-helper-config": "^0.1.13",
-  "fs": "0.0.2",
-  "lodash": "^4.3.0",
-  <b>"passport-stackexchange": "https://github.com/geNAZt/passport-stackexchange",</b>
-  "path": "^0.12.7",
-  "simple-data-pipe-sdk": "git://github.com/ibm-cds-labs/simple-data-pipe-sdk.git#pp_validation",
-  "util": "^0.10.3"
-},
-</pre>
+    <pre>
+    "dependencies": {
+      "bluemix-helper-config": "^0.1.13",
+      "fs": "0.0.2",
+      "lodash": "^4.3.0",
+      <b>"passport-stackexchange": "https://github.com/geNAZt/passport-stackexchange",</b>
+      "path": "^0.12.7",
+      "simple-data-pipe-sdk": "git://github.com/ibm-cds-labs/simple-data-pipe-sdk.git#pp_validation",
+      "util": "^0.10.3"
+    },
+    </pre>
 
 2. From the command-line run ```npm install``` in the root of your connector project (i.e. **simple-data-pipe-connector-stackoverflow**) to install the Passport dependency:
 
