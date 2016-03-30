@@ -152,7 +152,7 @@ We are now ready to deploy the Simple Data Pipe with your connector.
 4. Click **Create A New Pipe**
 5. If all went well you should see your new connector under _Type_, similar to the following:
 
-[[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss1.png]]
+[[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss1.png?]]
 
 Note: Your connector won't actually do anything, yet, so there is no need to actually create a new pipe. If you do create a new pipe you will need to delete it before proceeeding with the rest of the tutorial. You can do so by clicking **Settings** under your data pipe name and then **Delete**.
 
