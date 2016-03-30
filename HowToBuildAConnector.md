@@ -156,7 +156,7 @@ We are now ready to deploy the Simple Data Pipe with your connector.
 
 [SCREENSHOT HERE]
 
-Note: Your connector won't actually do anything, yet, so there is no need to actually create a new pipe. If you do create a new pipe you will need to delete it later. You can do so by clicking **Settings** under your data pipe name and then **Delete**.
+Note: Your connector won't actually do anything, yet, so there is no need to actually create a new pipe. If you do create a new pipe you will need to delete it before proceeeding with the rest of the tutorial. You can do so by clicking **Settings** under your data pipe name and then **Delete**.
 
 ### Register and receive OAuth credentials from Stack Overflow
 
@@ -173,7 +173,7 @@ The instructions below apply specifically to Stack Overflow, however many servic
 7. Set the _Application Website_ to the Bluemix route for your Simple Data Pipe app (ex. **https://simple-data-pipe-stackoverflow.mybluemix.net/**)
 8. Click the **Register Your Application** button
 
-Take note of the _Client Id_ and _Client Secret_ as you will use those in the next step to configure authentication for your connector.
+Take note of the _Client Id_, _Client Secret_, and _Key_ as you will use this information in the next step to configure authentication for your connector.
 
 [SCREENSHOT HERE]
 
@@ -187,17 +187,17 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
 
 1. Start by adding the passport strategy as a dependency in your new connector's package.json file. It should look something like this:
 
-```json
+<pre>
 "dependencies": {
   "bluemix-helper-config": "^0.1.13",
   "fs": "0.0.2",
   "lodash": "^4.3.0",
-  **"passport-stackexchange": "https://github.com/geNAZt/passport-stackexchange",**
+  <b>"passport-stackexchange": "https://github.com/geNAZt/passport-stackexchange",</b>
   "path": "^0.12.7",
   "simple-data-pipe-sdk": "git://github.com/ibm-cds-labs/simple-data-pipe-sdk.git#pp_validation",
   "util": "^0.10.3"
 },
-```
+</pre>
 
 2. From the command-line run ```npm install``` in the root of your connector project (i.e. **simple-data-pipe-connector-stackoverflow**) to install the Passport dependency:
 
@@ -209,7 +209,7 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
 
 ```var dataSourcePassportStrategy = require('passport-stackexchange').Strategy;``` 
 
-4. Add any authorization parameters required by the service to the ```getPassportAuthorizationParams``` function. Stack Overflow does not require any custom parameters, so the code will look like this:
+4. Add any authorization parameters required by the service to the ```getPassportAuthorizationParams``` function. Stack Overflow does not require any custom parameters (the app will be granted read-only access byb default), so the code will look like this:
 
 ```
 this.getPassportAuthorizationParams = function() {
@@ -223,22 +223,22 @@ this.getPassportAuthorizationParams = function() {
     2. Copy the _Key_ value from the Simple Data Pipe Connector application registered on Stack Apps
     3. Add a _key_ property with the copied value as follows:
 
-```
+<pre>
 return new dataSourcePassportStrategy({
   clientID: pipe.clientId,											 // mandatory; oAuth client id; do not change
   clientSecret: pipe.clientSecret,									 // mandatory; oAuth client secret;do not change
   callbackURL: global.getHostUrl() + '/authCallback',		 			 // mandatory; oAuth callback; do not change
   customHeaders: { 'User-Agent': 'Simple Data Pipe demo application'}, // TODO define data source specific strategy options
-  **key: 'VK4XJN3aq4fa3RXOGDJjPg(('**
+  <b>key: 'VK4XJN3aq4fa3RXOGDJjPg(('</b>
 },
-```
+</pre>
 
 6. Push your changes to your GitHub account:
 
 ```
 git add package.json
 git add lib/index.js
-git commit -m"Updated passport strategy"
+git commit -m "Updated passport strategy"
 git push
 ```
 
@@ -265,8 +265,31 @@ Now that we have OAuth credentials and we have made the appropriate updates to o
 
 [SCREENSHOT HERE]
 
-Note: Your connector won't actually do anything, yet, so there is no need to actually create a new pipe. If you do create a new pipe you will need to delete it later. You can do so by clicking **Settings** under your data pipe name and then **Delete**.
+Note: Your connector still won't do anything, yet. In the next step we will start walk through the process of connecting to 
+Stack Overflow (or your service).
 
+### Provide a list of datasets.
+
+The Simple Data Pipe allows you to provide users with a list of datasets that can be retrieved from the target service.
+For the Stack Overflow connector we are going to provide users a list of popular tags. When the connector is complete a
+user will be able to select a tag and the connector will retrieve the most popular questions and answers for that tag.
+ 
+We are going to be using the [request module](https://github.com/request/request) to make HTTP GET requests to Stack Overflow.
+ 
+1. Start by adding a dependency to the request module in the _package.json_ file of the new connector:
+ 
+<pre>
+"dependencies": {
+  "bluemix-helper-config": "^0.1.13",
+  "fs": "0.0.2",
+  "lodash": "^4.3.0",
+  "path": "^0.12.7",
+  "passport-stackexchange": "https://github.com/geNAZt/passport-stackexchange",
+  <b>"request": "^2.69.0",</b>
+  "simple-data-pipe-sdk": "git://github.com/ibm-cds-labs/simple-data-pipe-sdk.git",
+  "util": "^0.10.3"
+},
+</pre>
 
 #### Customizing the connector code
 Refer to [this tutorial](https://developer.ibm.com/clouddataservices/create-your-own-cloud-etl-connector-easy/), outlining how the [SugarCRM connector](https://github.com/ibm-cds-labs/simple-data-pipe-connector-sugarcrm) was implemented.
