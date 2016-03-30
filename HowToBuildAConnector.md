@@ -54,9 +54,7 @@ Rename the new GitHub repository:
 2. Under _Settings_ / _Repository name_ enter the new name for your repository. For the Stack Overflow connector we will call it **simple-data-pipe-connector-stackoverflow**.
 3. Click the **Rename** button.
 
-Clone your new repository to your development machine.
-
-1. Clone the repository into any folder on your development machine:
+Clone the repository into any folder on your development machine:
 
 ```git clone https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow```
 
@@ -84,10 +82,10 @@ For now we will only change a few properties:
 1. Open the _package.json_ file in your favorite text editor or IDE.
 2. Set _name_ to the name of your new GitHub repository (for Stack Overflow we'll use **simple-data-pipe-connector-stackoverflow**).
 3. Set _description_ to a user friendly description of the connector (ex. **Simple Data Pipe connector for Stack Overflow**).
-4. Set _repository_ \ _url_ to your new GitHub repository (ex. **https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow**). 
+4. Set _repository_ | _url_ to your new GitHub repository (ex. **https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow**). 
 5. Set _author_ to your email address or contact information. 
 6. Set _license_ if necessary.
-7. Set _bugs_ \ _url_ to Github (or your public) issue tracking system URL in case users of your connector want to share something with you.
+7. Set _bugs_ | _url_ to Github (or your public) issue tracking system URL in case users of your connector want to share something with you.
 
 Your `package.json` should look similar to the following:
 
@@ -147,7 +145,7 @@ We are now ready to deploy the Simple Data Pipe with your connector.
 
 1. Issue the ```cf push``` command from the Cloud Foundry CLI:
 
-```simple-data-pipe> cf push```
+    ```simple-data-pipe> cf push```
 
 2. Once your Simple Data Pipe has been updated, navigate to your Bluemix dashboard and open the Simple Data Pipe app (typically called **simple-data-pipe**).
 3. Click one of the Routes to launch the Simple Data Pipe application.
@@ -201,22 +199,22 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
 
 2. From the command-line run ```npm install``` in the root of your connector project (i.e. **simple-data-pipe-connector-stackoverflow**) to install the Passport dependency:
 
-```simple-data-pipe-connector-stackoverflow> npm install```
+    ```simple-data-pipe-connector-stackoverflow> npm install```
 
 3. Update the connector to use the Passport strategy:
     1. Open the _lib/index.js_ file.
     2. Find and update the ```dataSourcePassportStrategy``` variable. It should look similar to the following:
 
-```var dataSourcePassportStrategy = require('passport-stackexchange').Strategy;``` 
+    ```var dataSourcePassportStrategy = require('passport-stackexchange').Strategy;``` 
 
 4. Add any authorization parameters required by the service to the ```getPassportAuthorizationParams``` function. Stack Overflow does not require any custom parameters (the app will be granted read-only access byb default), so the code will look like this:
 
-```
-this.getPassportAuthorizationParams = function() {
-  // no options required by default	
-  return {};
-}; // getPassportAuthorizationParams
-```
+    ```
+    this.getPassportAuthorizationParams = function() {
+      // no options required by default	
+      return {};
+    }; // getPassportAuthorizationParams
+    ```
 
 5. Add any custom options required by the service to the ```dataSourcePassportStrategy``` object in the ```getPassportStrategy``` function.
     1. For Stack Overflow we need to add the Key property.
@@ -224,34 +222,34 @@ this.getPassportAuthorizationParams = function() {
     3. Add a variable at the top of the _index.js_ file with the copied value.
     4. Add a _key_ property to the dataSourcePassportStrategy that references the newly created variable:
 
-<pre>
-var dataSourcePassportStrategy = require('passport-stackexchange').Strategy; 
-
-<b>var stackoverflowKey = 'VK4XJN3aq4fa3RXOGDJjPg((';</b>
-</pre>
-
-<pre>
-return new dataSourcePassportStrategy({
-  clientID: pipe.clientId,											 // mandatory; oAuth client id; do not change
-  clientSecret: pipe.clientSecret,									 // mandatory; oAuth client secret;do not change
-  callbackURL: global.getHostUrl() + '/authCallback',		 			 // mandatory; oAuth callback; do not change
-  customHeaders: { 'User-Agent': 'Simple Data Pipe demo application'}, // TODO define data source specific strategy options
-  <b>key: stackoverflowKey</b>
-},
-</pre>
+    <pre>
+    var dataSourcePassportStrategy = require('passport-stackexchange').Strategy; 
+    
+    <b>var stackoverflowKey = 'VK4XJN3aq4fa3RXOGDJjPg((';</b>
+    </pre>
+    
+    <pre>
+    return new dataSourcePassportStrategy({
+      clientID: pipe.clientId,											 // mandatory; oAuth client id; do not change
+      clientSecret: pipe.clientSecret,									 // mandatory; oAuth client secret;do not change
+      callbackURL: global.getHostUrl() + '/authCallback',		 			 // mandatory; oAuth callback; do not change
+      customHeaders: { 'User-Agent': 'Simple Data Pipe demo application'}, // TODO define data source specific strategy options
+      <b>key: stackoverflowKey</b>
+    },
+    </pre>
 
 6. Push your changes to your GitHub account:
 
-```
-git add package.json
-git add lib/index.js
-git commit -m "Updated passport strategy"
-git push
-```
+    ```
+    git add package.json
+    git add lib/index.js
+    git commit -m "Updated passport strategy"
+    git push
+    ```
 
-6. Run ```cf push``` on the Simple Data Pipe to reload the changes and restart your Simple Data Pipe.
+7. Run ```cf push``` on the Simple Data Pipe to reload the changes and restart your Simple Data Pipe.
 
-```simple-data-pipe> cf push```
+    ```simple-data-pipe> cf push```
 
 Checkpoint: **Run the Simple Data Pipe**
 
@@ -259,7 +257,7 @@ Now that we have OAuth credentials and we have made the appropriate updates to o
 
 1. Issue the ```cf push``` command from the Cloud Foundry CLI:
 
-```simple-data-pipe> cf push```
+    ```simple-data-pipe> cf push```
 
 2. Open the Simple Data Pipe app (ex. https://simple-data-pipe-stackoverflow.mybluemix.net/).
 3. Click **Create A New Pipe**
