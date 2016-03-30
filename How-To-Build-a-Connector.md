@@ -209,7 +209,7 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
 
     ```var dataSourcePassportStrategy = require('passport-stackexchange').Strategy;``` 
 
-4. Add any authorization parameters required by the service to the ```getPassportAuthorizationParams``` function. Stack Overflow does not require any custom parameters (the app will be granted read-only access byb default), so the code will look like this:
+4. Add any authorization parameters required by the service to the ```getPassportAuthorizationParams``` function. Stack Overflow does not require any custom parameters (the app will be granted read-only access by default), so the code will look like this:
 
     ```
     this.getPassportAuthorizationParams = function() {
@@ -270,7 +270,7 @@ Now that we have OAuth credentials and we have made the appropriate updates to o
 8. Under _Consumer secret_ enter the _Client Secret_ for the application you registered with Stack Overflow, or other service.
 9. Click the **Connect to Service** button (ex. **Connect to Stack Overflow**)
 
-[SCREENSHOT HERE]
+[[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4.png]]
 
 Note: Your connector still won't do anything, yet. In the next step we will walk through the process of connecting to 
 Stack Overflow (or your service).
