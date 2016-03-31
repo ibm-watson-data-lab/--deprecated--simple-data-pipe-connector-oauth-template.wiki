@@ -1,4 +1,4 @@
-## How to build a Simple Data Pipe Connector
+## How to Build a Simple Data Pipe Connector
 
 You want to build your own custom connector for the [Simple Data Pipe](https://github.com/ibm-cds-labs/simple-data-pipe)? Great!
 
