@@ -354,7 +354,7 @@ Find the ```getSampleDataSetList``` function and replace the entire function wit
                 var json = dezipped.toString('utf-8');
                 var items = JSON.parse(json).items;
                 var dataSets = [];
-                for (var i=0; i<items.length; i++) {
+                for (var i=0; i&lt;items.length; i++) {
                     dataSets.push({
                         name: items[i].name,
                         label: items[i].name
@@ -515,7 +515,7 @@ to Cloudant. For the Stack Overflow connector replace the ```fetchRecords``` fun
                 // get and parse the json response
                 var json = dezipped.toString('utf-8');
                 var items = JSON.parse(json).items;
-                for (var i=0; i<items.length; i++) {
+                for (var i=0; i%lt;items.length; i++) {
                     pushRecordFn(items[i]);
                 };
             
