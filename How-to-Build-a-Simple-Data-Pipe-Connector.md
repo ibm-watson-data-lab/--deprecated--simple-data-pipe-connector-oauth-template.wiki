@@ -233,7 +233,7 @@ Update the ```getPassportAuthorizationParams``` function as follows:
 5. Add any custom options required by the service to the ```dataSourcePassportStrategy``` object in the ```getPassportStrategy``` function. For Stack Overflow we need to add the Key property.
     
     1. Copy the _Key_ value from the Simple Data Pipe Connector application registered on Stack Apps.
-    2. Add a variable at the top of the _index.js_ file with the copied value.
+    2. Add a variable at the top of the _index.js_ file with the copied value:
     
         <pre>
         var dataSourcePassportStrategy = require('passport-stackexchange').Strategy; 
@@ -241,7 +241,7 @@ Update the ```getPassportAuthorizationParams``` function as follows:
         <b>var stackoverflowKey = 'VK4XJN3aq4fa3RXOGDJjPg((';</b>
         </pre>
     
-    3. Add a _key_ property to the dataSourcePassportStrategy that references the newly created variable:
+    3. Add a _key_ property to the ```dataSourcePassportStrategy``` instance that references the newly created variable:
     
         <pre>
         return new dataSourcePassportStrategy({
@@ -290,7 +290,7 @@ Now that we have OAuth credentials and we have made the appropriate updates to o
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss5.png]]
 
 Note: Your connector still won't do anything, yet. In the next step we will walk through the process of connecting to 
-Stack Overflow (or the service you are working with). Before moving on to the next step delete the pipe that was just created.
+Stack Overflow (or the service you are working with). Before moving on to the next step delete the pipe that was just created:
 
 1. If not already selected, click the name of the new pipe in the left menu.
 1. Click **Settings**.
@@ -425,6 +425,31 @@ If the request executes successfully we attempt to unzip the response (remember,
 
 ```
 zlib.gunzip(body, function(err, dezipped) {
+```
+
+An unzipped response for popular tags from Stack Overflow will look like this:
+
+```
+"items": [
+{
+
+    "has_synonyms": true,
+    "is_moderator_only": false,
+    "is_required": false,
+    "count": ​1087657,
+    "name": "javascript"
+
+},
+{
+
+    "has_synonyms": true,
+    "is_moderator_only": false,
+    "is_required": false,
+    "count": ​1042610,
+    "name": "java"
+
+},
+...
 ```
 
 After the response is unzipped we parse it into an object and access the items array on the object.
