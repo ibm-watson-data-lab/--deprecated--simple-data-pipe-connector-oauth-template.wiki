@@ -222,23 +222,24 @@ To do so we will return the following object:
     
     1. Copy the _Key_ value from the Simple Data Pipe Connector application registered on Stack Apps.
     2. Add a variable at the top of the _index.js_ file with the copied value.
+    
+        <pre>
+        var dataSourcePassportStrategy = require('passport-stackexchange').Strategy; 
+        
+        <b>var stackoverflowKey = 'VK4XJN3aq4fa3RXOGDJjPg((';</b>
+        </pre>
+    
     3. Add a _key_ property to the dataSourcePassportStrategy that references the newly created variable:
-
-    <pre>
-    var dataSourcePassportStrategy = require('passport-stackexchange').Strategy; 
     
-    <b>var stackoverflowKey = 'VK4XJN3aq4fa3RXOGDJjPg((';</b>
-    </pre>
-    
-    <pre>
-    return new dataSourcePassportStrategy({
-      clientID: pipe.clientId,											 // mandatory; oAuth client id; do not change
-      clientSecret: pipe.clientSecret,									 // mandatory; oAuth client secret;do not change
-      callbackURL: global.getHostUrl() + '/authCallback',		 			 // mandatory; oAuth callback; do not change
-      customHeaders: { 'User-Agent': 'Simple Data Pipe demo application'}, // TODO define data source specific strategy options
-      <b>key: stackoverflowKey</b>
-    },
-    </pre>
+        <pre>
+        return new dataSourcePassportStrategy({
+          clientID: pipe.clientId,											 // mandatory; oAuth client id; do not change
+          clientSecret: pipe.clientSecret,									 // mandatory; oAuth client secret;do not change
+          callbackURL: global.getHostUrl() + '/authCallback',		 			 // mandatory; oAuth callback; do not change
+          customHeaders: { 'User-Agent': 'Simple Data Pipe demo application'}, // TODO define data source specific strategy options
+          <b>key: stackoverflowKey</b>
+        },
+        </pre>
 
 6. Push your changes to your GitHub account:
 
