@@ -620,6 +620,11 @@ That's it. We should now have a fully functional connector. Let's test it:
  
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss10.png]]
 
+12. Click the database name (ex. **stackoverflow_javascript**).
+13. Click the edit document button one of the documents and you will see the data moved by the pipe into Cloudant.
+Here is an example of a Stack Overflow question:
+ 
+    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss11.png]]
 
 #### Updating README.md
 
