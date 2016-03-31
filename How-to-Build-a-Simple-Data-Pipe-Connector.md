@@ -290,7 +290,13 @@ Now that we have OAuth credentials and we have made the appropriate updates to o
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss5.png]]
 
 Note: Your connector still won't do anything, yet. In the next step we will walk through the process of connecting to 
-Stack Overflow (or the service you are working with).
+Stack Overflow (or the service you are working with). 
+
+In preparation of the next step you will need to delete the pipe that was just created.
+
+1. If not already expanded, click the name of the new pipe in the left menu.
+1. Click **Settings**.
+3. Click the **Delete** button.
 
 ### Provide a list of data sets
 
@@ -471,9 +477,15 @@ Now that we are populating a list of data sets let's test it from the Simple Dat
     ```simple-data-pipe> cf push```
 
 3. Open or reload the Simple Data Pipe app.
-4. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
-5. Click the **Save and continue** button:
-6. On the _Filter Data_ page you should now see your data set list, similar to the following:
+3. Click **Create A New Pipe**.
+4. Under _Type_ select **Stack Overflow** (or the name of your connector).
+5. Under _Name_ enter a unique name for this pipe (ex. **stackoverflow**).
+6. Click the **Save and continue** button.
+7. In the Connect screen, under _Consumer key_ enter the _Client Id_ for the application you registered with Stack Overflow, or other service.
+8. Under _Consumer secret_ enter the _Client Secret_ for the application you registered with Stack Overflow, or other service.
+9. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**). (Note: since we have already authenticated you should not be redirected to Stack Overflow).
+10. Click the **Save and continue** button.
+11. On the _Filter Data_ page you should now see your data set list, similar to the following:
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss6.png]]
 
