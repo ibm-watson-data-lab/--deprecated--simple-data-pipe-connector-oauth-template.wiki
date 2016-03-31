@@ -287,7 +287,7 @@ Now that we have OAuth credentials and we have made the appropriate updates to o
     
 11. Finally, you should be redirected back to the Simple Data Pipe app with a message stating that you have successfully connected:
 
-    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4c.png]]
+    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss5.png]]
 
 Note: Your connector still won't do anything, yet. In the next step we will walk through the process of connecting to 
 Stack Overflow (or the service you are working with).
@@ -417,7 +417,7 @@ var requestOptions = {
 request.get(requestOptions, function(err, response, body) {
 </pre>
 
-If the request executes successfully we attempt to unzip the response (remember, all response from Stack Overflow are compressed using gzip. Other services may or may not support this):
+If the request executes successfully we attempt to unzip the response (remember, all responses from Stack Overflow are compressed using gzip. Other services may or may not support this):
 
 ```
 zlib.gunzip(body, function(err, dezipped) {
@@ -462,7 +462,7 @@ Now that we are populating a list of data sets let's test it from the Simple Dat
     ```
     simple-data-pipe-connector-stackoverflow> git add package.json
     simple-data-pipe-connector-stackoverflow> git add lib/index.js
-    simple-data-pipe-connector-stackoverflow> git commit -m "Updated passport strategy"
+    simple-data-pipe-connector-stackoverflow> git commit -m "Populate dataSets array with tags"
     simple-data-pipe-connector-stackoverflow> git push
     ```
 
@@ -473,9 +473,6 @@ Now that we are populating a list of data sets let's test it from the Simple Dat
 3. Open or reload the Simple Data Pipe app.
 4. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
 5. Click the **Save and continue** button:
-
-    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss5.png]]
-
 6. On the _Filter Data_ page you should now see your data set list, similar to the following:
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss6.png]]
