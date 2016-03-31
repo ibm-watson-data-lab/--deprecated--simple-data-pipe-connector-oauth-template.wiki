@@ -425,7 +425,7 @@ If the request executes successfully we attempt to unzip the response (remember,
 zlib.gunzip(body, function(err, dezipped) {
 ```
 
-An unzipped response for popular tags from Stack Overflow will look like this:
+An unzipped response for popular tags from Stack Overflow will look like as follows (for more information on the format of the objects received from the Stack Overflow API [click here](https://api.stackexchange.com/docs/wrapper).):
 
 ```
 "items": [
@@ -451,7 +451,6 @@ An unzipped response for popular tags from Stack Overflow will look like this:
 ```
 
 After the response is unzipped we parse it into an object and access the items array on the object.
-For more information on the format of the objects received from the Stack Overflow API [click here](https://api.stackexchange.com/docs/wrapper).
 
 ```
 var json = dezipped.toString('utf-8');
