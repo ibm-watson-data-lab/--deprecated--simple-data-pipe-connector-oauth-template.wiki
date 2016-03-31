@@ -497,15 +497,15 @@ Now that we are populating a list of data sets let's test it from the Simple Dat
     ```simple-data-pipe> cf push```
 
 3. Open or reload the Simple Data Pipe app.
-3. Click **Create A New Pipe**.
-4. Under _Type_ select **Stack Overflow** (or the name of your connector).
-5. Under _Name_ enter a unique name for this pipe (ex. **stackoverflow**).
-6. Click the **Save and continue** button.
-7. In the Connect screen, under _Consumer key_ enter the _Client Id_ for the application you registered with Stack Overflow, or other service.
-8. Under _Consumer secret_ enter the _Client Secret_ for the application you registered with Stack Overflow, or other service.
-9. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**). Note: since we have already authenticated you should not be redirected to Stack Overflow.
-10. Click the **Save and continue** button.
-11. On the _Filter Data_ page you should now see your data set list, similar to the following:
+4. Click **Create A New Pipe**.
+5. Under _Type_ select **Stack Overflow** (or the name of your connector).
+6. Under _Name_ enter a unique name for this pipe (ex. **stackoverflow**).
+7. Click the **Save and continue** button.
+8. In the Connect screen, under _Consumer key_ enter the _Client Id_ for the application you registered with Stack Overflow, or other service.
+9. Under _Consumer secret_ enter the _Client Secret_ for the application you registered with Stack Overflow, or other service.
+10. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**). Note: since we have already authenticated you should not be redirected to Stack Overflow.
+11. Click the **Save and continue** button.
+12. On the _Filter Data_ page you should now see your data set list, similar to the following:
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss6.png]]
 
