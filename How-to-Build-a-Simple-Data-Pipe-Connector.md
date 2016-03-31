@@ -630,7 +630,7 @@ That's it. We should now have a fully functional connector. Let's test it:
 
     ```
     simple-data-pipe-connector-stackoverflow> git add lib/index.js
-    simple-data-pipe-connector-stackoverflow> git commit -m "Populate dataSets array with tags"
+    simple-data-pipe-connector-stackoverflow> git commit -m "Fetch questions for the selected tag"
     simple-data-pipe-connector-stackoverflow> git push
     ```
 
@@ -640,7 +640,7 @@ That's it. We should now have a fully functional connector. Let's test it:
 
 3. Open or reload the Simple Data Pipe app.
 4. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
-5. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**).
+5. Click **Filter Data** under the name of your pipe.
 6. Click the **Save and continue** button.
 7. Select a tag from the list and click **Save and continue**.
 8. On the _Schedule_ page click **Save and continue**.
