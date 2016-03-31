@@ -162,7 +162,7 @@ To connect to Stack Overflow we need to register an application and receive OAut
 The instructions below apply specifically to Stack Overflow, however many services will have similar steps. 
 
 1. To connect to Stack Overflow you will need an account on Stack Apps. <a href="http://stackapps.com/users/join?ssrc=login" target="_blank">Click here</a> to login or create an account.
-2. Go to <a href="http://stackapps.com" target="_blank">Stack Apps (http://stackapps.com/)</a>.
+2. Go to <a href="http://stackapps.com" target="_blank">Stack Apps</a>.
 3. Find and click the **Register an application** link. 
 4. In the form, set the _Application Name_ (ex. **Simple Data Pipe Connector**).
 5. Set the _Description_ (ex. **Simple Data Pipe Connector for Stack Overflow**).
