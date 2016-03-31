@@ -85,18 +85,18 @@ For now we will only change a few properties:
 4. Set _repository_ | _url_ to your new GitHub repository (ex. **https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow**). 
 5. Set _author_ to your email address or contact information. 
 6. Set _license_ if necessary.
-7. Set _bugs_ | _url_ to Github (or your public) issue tracking system URL in case users of your connector want to share something with you.
+7. Set _bugs_ | _url_ to Github (or your public) issue tracking system URL.
 
 Your _package.json_ should look similar to the following:
 
-```json
+<pre>
 {
   "name": "simple-data-pipe-connector-stackoverflow",
   "version": "0.0.1",
   "description": "Simple Data Pipe connector for Stack Overflow",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow"
+    "url": "https://github.com/<b>your-github-account</b>/simple-data-pipe-connector-stackoverflow"
   },
   "simple_data_pipe" : {
     "name": "stackoverflow",
@@ -105,11 +105,11 @@ Your _package.json_ should look similar to the following:
   "author": "somebody@some.company",
   "license": "Apache-2.0",
   "bugs": { 
-    "url" : "https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow/issues"
+    "url" : "https://github.com/<b>your-github-account</b>/simple-data-pipe-connector-stackoverflow/issues"
   },
   "...": "..."
 }
-```
+</pre>
 
 Before we can deploy the connector to Bluemix we need to edit the user-friendly name used to identify the connector in the Simple Data Pipe.
  
