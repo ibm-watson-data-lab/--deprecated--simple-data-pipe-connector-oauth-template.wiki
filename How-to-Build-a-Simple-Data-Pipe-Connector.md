@@ -222,7 +222,7 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
 
 4. Add any authorization parameters required by the service to the ```getPassportAuthorizationParams``` function.
 Stack Overflow does not require any custom parameters (the app will be granted read-only access by default), but for the purposes of this tutorial we are going to request access tokens from Stack Overflow that do not expire. 
-To do so we will return the following object:
+Update the ```getPassportAuthorizationParams``` function as follows:
 
     <pre>
     this.getPassportAuthorizationParams = function() {
@@ -270,7 +270,7 @@ Now that we have OAuth credentials and we have made the appropriate updates to o
 
     ```simple-data-pipe> cf push```
 
-2. Open the Simple Data Pipe app.
+2. Open or reload the Simple Data Pipe app.
 3. Click **Create A New Pipe**.
 4. Under _Type_ select **Stack Overflow** (or the name of your connector).
 5. Under _Name_ enter a unique name for this pipe (ex. **stackoverflow**).
@@ -279,7 +279,13 @@ Now that we have OAuth credentials and we have made the appropriate updates to o
 8. Under _Consumer secret_ enter the _Client Secret_ for the application you registered with Stack Overflow, or other service.
 9. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**).
 
-[[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4.png]]
+    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4.png]]
+
+10. You should be redirected to the Stack Exchange to approve access to the Simple Date Pipe. Click the **Approve** button:
+
+    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4.png]]
+    
+11. Finally, you should be redirected back to the Simple Data Pipe app.
 
 Note: Your connector still won't do anything, yet. In the next step we will walk through the process of connecting to 
 Stack Overflow (or the service you are working with).
@@ -453,7 +459,7 @@ Now that we are populating a list of data sets let's test it from the Simple Dat
 
     ```simple-data-pipe> cf push```
 
-2. Open the Simple Data Pipe app.
+2. Open or reload the Simple Data Pipe app.
 3. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
 4. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**).
 5. Click the **Save and continue** button:
@@ -607,7 +613,7 @@ That's it. We should now have a fully functional connector. Let's test it:
 
     ```simple-data-pipe> cf push```
 
-2. Open the Simple Data Pipe app.
+2. Open or reload the Simple Data Pipe app.
 3. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
 4. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**).
 5. Click the **Save and continue** button.
