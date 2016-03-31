@@ -189,12 +189,12 @@ After you have registered your application take note of the _Client Id_, _Client
 #### Implement authentication in your connector
 
 The Simple Data Pipe SDK makes it easy to connect to 3rd party APIs that use OAuth or other authentication schemes by utilizing [Passport](http://passportjs.org/).
-Passport is authentication middleware for Node.js with a number of strategies available for different 3rd party APIs.
+Passport is authentication middleware for Node.js with strategies available for a number of 3rd party APIs.
 
 In this example, we will use the [Stack Exchange Passport strategy](https://github.com/geNAZt/passport-stackexchange) to connect to Stack Overflow.
 You can find other strategies on the [Passport website](http://passportjs.org/).
 
-1. Start by adding the passport strategy as a dependency in your new connector's package.json file. It should look something like this:
+1. Start by adding the passport strategy as a dependency in your new connector's _package.json_ file. It should look something like this:
 
     <pre>
     "dependencies": {
@@ -216,17 +216,19 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
     1. Open the _lib/index.js_ file.
     2. Find and update the ```dataSourcePassportStrategy``` variable. It should look similar to the following:
 
-    ```var dataSourcePassportStrategy = require('passport-stackexchange').Strategy;``` 
+    <pre>
+    var dataSourcePassportStrategy = require('<b>passport-stackexchange</b>').Strategy;
+    </pre>
 
 4. Add any authorization parameters required by the service to the ```getPassportAuthorizationParams``` function.
 Stack Overflow does not require any custom parameters (the app will be granted read-only access by default), but for the purposes of this tutorial we are going to request access tokens from Stack Overflow that do not expire. 
 To do so we will return the following object:
 
-    ```
+    <pre>
     this.getPassportAuthorizationParams = function() {
-      return {no_expiry:true};
+      <b>return {no_expiry:true};</b>
     }; // getPassportAuthorizationParams
-    ```
+    <pre>
 
 5. Add any custom options required by the service to the ```dataSourcePassportStrategy``` object in the ```getPassportStrategy``` function. For Stack Overflow we need to add the Key property.
     
