@@ -16,7 +16,7 @@ To build the Stack Overflow connector we will complete the following steps:
 4. Register your connector with the Simple Data Pipe.
 5. Register and receive OAuth credentials from Stack Overflow.
 6. Implement authentication in your connector.
-7. Provide a list of data sets or endpoints your connector will make available for replication.
+7. Provide a list of data sets or endpoints your connector will make available to move into Cloudant.
 8. Implement the logic for connecting to and retrieving data from Stack Overflow.
 
 ### Pre-requisites
@@ -44,7 +44,7 @@ To build the Stack Overflow connector we are going to start with the [Simple Dat
 
 Follow these steps to fork the connector into your own GitHub repository:
 
-1. Go to the [Simple Data Pipe connector OAuth boilerplate](https://github.com/ibm-cds-labs/simple-data-pipe-connector-oauth-template) GitHub repository (or the connector that you would like to use as your baseline).
+1. Go to the <a href="https://github.com/ibm-cds-labs/simple-data-pipe-connector-oauth-template" target="_blank">Simple Data Pipe connector OAuth boilerplate</a> GitHub repository (or the connector that you would like to use as your baseline).
 2. Click the **Fork** button
 3. If prompted, choose the GitHub account you would like to fork to.
 
