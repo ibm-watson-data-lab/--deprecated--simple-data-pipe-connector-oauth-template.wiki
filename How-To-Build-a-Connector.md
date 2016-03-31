@@ -457,8 +457,8 @@ Now that we are populating a list of data sets let's test it from the Simple Dat
 
 ### Implement logic to connect and retrieve data
 
-The final step is to retrieve data from your service to be stored in Cloudant. We are going to return
-the most active questions for the specified tag in Stack Overflow. There are two functions 
+The final step in building our connector is to retrieve data from your service to be stored in Cloudant. We are going to return
+the most active questions for the specified tag in Stack Overflow. There are two functions we will need to modify:
 
 1. Override the ```doConnect``` function to perform any custom work required before pulling data from the service.
 Typically, this function is used to refresh expiring access tokens. For the purposes of this tutorial we are using non-expiring
@@ -472,7 +472,7 @@ to refresh expiring access tokens.
     };
     ```
 
-2. Override the ```fetchRecords``` function to pull data from the target service (i.e. Stack Overflow) and push records
+2. Override the ```fetchRecords``` function to pull data from the target service and push records
 to Cloudant. For the Stack Overflow connector replace the ```fetchRecords``` function with the one below:
 
     <pre>
@@ -515,7 +515,7 @@ to Cloudant. For the Stack Overflow connector replace the ```fetchRecords``` fun
                 // get and parse the json response
                 var json = dezipped.toString('utf-8');
                 var items = JSON.parse(json).items;
-                for (var i=0; i%lt;items.length; i++) {
+                for (var i=0; i&lt;items.length; i++) {
                     pushRecordFn(items[i]);
                 };
             
@@ -584,7 +584,7 @@ for (var i=0; i<items.length; i++) {
 };
 ```
 
-When we are done we simply call done:
+When we are finished we simply call done:
 
 ```
 return done();
@@ -601,8 +601,24 @@ That's it. We should now have a fully functional connector. Let's test it:
 2. Open the Simple Data Pipe app (ex. https://simple-data-pipe-stackoverflow.mybluemix.net/).
 3. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
 4. Click the **Connect to Service** button (ex. **Connect to Stack Overflow**).
-5. Click the **Save and continue** button:
-6. Select a tag from the list and click 
+5. Click the **Save and continue** button.
+6. Select a tag from the list and click **Save and continue**.
+7. On the _Schedule_ page click **Save and continue**.
+8. On the _Activity_ page click **Run now**:
+
+    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss7.png]]
+
+9. After your data pipe has finished running click the **View Details** button:
+
+    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss8.png]]
+    
+10. The details page will show you the status of each run, including the number of records moved by the pipe into Cloudant:
+
+    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss9.png]]
+    
+11. Navigate to your Cloudant dashboard for the Simple Data Pipe and you will see a new database has been created:
+ 
+    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss10.png]]
 
 
 #### Updating README.md
