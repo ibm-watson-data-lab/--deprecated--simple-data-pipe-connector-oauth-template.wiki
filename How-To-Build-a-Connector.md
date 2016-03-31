@@ -114,7 +114,7 @@ Your _package.json_ should look similar to the following:
 Before we can deploy the connector to Bluemix we need to edit the user-friendly name used to identify the connector in the Simple Data Pipe.
  
 1. Open the _index.js_ file under the _lib_ folder.
-2. Search for ```var connectorInfo```
+2. Search for ```var connectorInfo```.
 3. Set the _name_ to a user-friendly name (ex. **Stack Overflow**).
 
 Your code should look similar to the following:
@@ -161,7 +161,7 @@ OAuth is an open standard for authorization, commonly used to connect to 3rd par
 To connect to Stack Overflow we need to register an application and receive OAuth credentials.
 The instructions below apply specifically to Stack Overflow, however many services will have similar steps. 
 
-1. To connect to Stack Overflow you will need an account on [Stack Apps](http://stackapps.com/). [Click here](http://stackapps.com/users/join?ssrc=login) to login or create an account.
+1. To connect to Stack Overflow you will need an account on Stack Apps. <a href="http://stackapps.com/users/join?ssrc=login" target="_blank">Click here</a> to login or create an account.
 2. Go to [http://stackapps.com/](http://stackapps.com/).
 3. Find and click the **Register an application** link. 
 4. In the form, set the _Application Name_ (ex. **Simple Data Pipe Connector**).
