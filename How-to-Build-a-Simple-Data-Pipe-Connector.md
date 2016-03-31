@@ -283,9 +283,11 @@ Now that we have OAuth credentials and we have made the appropriate updates to o
 
 10. You should be redirected to the Stack Exchange to approve access to the Simple Date Pipe. Click the **Approve** button:
 
-    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4.png]]
+    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4b.png]]
     
-11. Finally, you should be redirected back to the Simple Data Pipe app.
+11. Finally, you should be redirected back to the Simple Data Pipe app with a message stating that you have successfully connected:
+
+    [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4c.png]]
 
 Note: Your connector still won't do anything, yet. In the next step we will walk through the process of connecting to 
 Stack Overflow (or the service you are working with).
