@@ -82,7 +82,7 @@ For now we will only change a few properties:
 1. Open the _package.json_ file in your favorite text editor or IDE.
 2. Set _name_ to the name of your new GitHub repository (for Stack Overflow we'll use **simple-data-pipe-connector-stackoverflow**).
 3. Set _description_ to a user friendly description of the connector (ex. **Simple Data Pipe connector for Stack Overflow**).
-4. Set _repository_ | _url_ to your new GitHub repository (ex. **https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow**). 
+4. Set _repository_ | _url_ to your new GitHub repository (ex. **ht<span>tps://</span>github.com/your-github-account/simple-data-pipe-connector-stackoverflow**). 
 5. Set _author_ to your email address or contact information. 
 6. Set _license_ if necessary.
 7. Set _bugs_ | _url_ to Github (or your public) issue tracking system URL.
@@ -448,7 +448,7 @@ Now that we are populating a list of data sets let's test it from the Simple Dat
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss5.png]]
 
-6. You should now see your data set list, similar to the following:
+6. On the _Filter Data_ page you should now see your data set list, similar to the following:
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss6.png]]
 
@@ -595,7 +595,7 @@ That's it. We should now have a fully functional connector. Let's test it:
 
     ```simple-data-pipe> cf push```
 
-2. Open the Simple Data Pipe app (ex. https://simple-data-pipe-stackoverflow.mybluemix.net/).
+2. Open the Simple Data Pipe app.
 3. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
 4. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**).
 5. Click the **Save and continue** button.
@@ -618,12 +618,14 @@ That's it. We should now have a fully functional connector. Let's test it:
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss10.png]]
 
 12. Click the database name (ex. **stackoverflow_javascript**).
-13. Click the edit document button one of the documents and you will see the data moved by the pipe into Cloudant.
+13. Click the edit document button for one of the documents and you will see the data moved by the pipe into Cloudant.
 Here is an example of a Stack Overflow question:
  
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss11.png]]
 
-#### Updating README.md
+### Next Steps
+
+#### Update the README.md file
 
 The connector's `README.md` main purpose is to guide Simple Data Pipe users through the connector deployment process: 
  * Verify that the stated pre-requisites can be met.
