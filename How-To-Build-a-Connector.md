@@ -16,7 +16,7 @@ To build the Stack Overflow connector we will complete the following steps:
 4. Register your connector with the Simple Data Pipe.
 5. Register and receive OAuth credentials from Stack Overflow.
 6. Implement authentication in your connector.
-7. Provide a list of datasets or endpoints your connector will make available for replication.
+7. Provide a list of data sets or endpoints your connector will make available for replication.
 8. Implement the logic for connecting to and retrieving data from Stack Overflow.
 
 ### Pre-requisites
@@ -208,12 +208,13 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
 
     ```var dataSourcePassportStrategy = require('passport-stackexchange').Strategy;``` 
 
-4. Add any authorization parameters required by the service to the ```getPassportAuthorizationParams``` function. Stack Overflow does not require any custom parameters (the app will be granted read-only access by default), so the code will look like this:
+4. Add any authorization parameters required by the service to the ```getPassportAuthorizationParams``` function.
+Stack Overflow does not require any custom parameters (the app will be granted read-only access by default), but for the purposes of this tutorial we are going to request access tokens from Stack Overflow that do not expire. 
+To do so we will return the following object;
 
     ```
     this.getPassportAuthorizationParams = function() {
-      // no options required by default	
-      return {};
+      return {no_expiry:true};
     }; // getPassportAuthorizationParams
     ```
 
@@ -274,9 +275,9 @@ Now that we have OAuth credentials and we have made the appropriate updates to o
 Note: Your connector still won't do anything, yet. In the next step we will walk through the process of connecting to 
 Stack Overflow (or your service).
 
-### Provide a list of datasets.
+### Provide a list of data sets
 
-The Simple Data Pipe allows you to provide users with a list of datasets that can be retrieved from the target service.
+The Simple Data Pipe allows you to provide users with a list of data sets that can be retrieved from the target service.
 For the Stack Overflow connector we are going to provide users with a list of popular tags. When the connector is complete a
 user will be able to select a tag and the connector will retrieve the most popular questions for that tag.
  
@@ -353,12 +354,12 @@ Find the ```getSampleDataSetList``` function and replace the entire function wit
                 var json = dezipped.toString('utf-8');
                 var items = JSON.parse(json).items;
                 var dataSets = [];
-                _.forEach(items, function (item) {
+                for (var i=0; i<items.length; i++) {
                     dataSets.push({
-                        name: item.name,
-                        label: item.name
+                        name: items[i].name,
+                        label: items[i].name
                     });
-                });
+                }
                 
                 // attach the dataSets to the data pipe configuration
                 pipe.tables = dataSets;
@@ -373,7 +374,7 @@ Find the ```getSampleDataSetList``` function and replace the entire function wit
     }; // getSampleDataSetList
     </pre>
 
-The function starts by declaring authentication parameters to use with the HTTP request.
+The ```getSampleDataSetList``` function starts by declaring authentication parameters to use with the HTTP request.
 Stack Overflow requires that the access token and app key be included as parameters.
 Here we are using the ```accessToken``` associated with the pipe (this was retrieved and saved by the connector) and the ```stackoverflowKey``` we defined earlier.
 Other services may handle authentication differently. Refer to the documentation for the service you are working with.
@@ -405,7 +406,7 @@ If the request executes successfully we attempt to unzip the response (remember,
 zlib.gunzip(body, function(err, dezipped) {
 ```
 
-After the response is unzipped we parse it into a an object and access the items array on the object.
+After the response is unzipped we parse it into an object and access the items array on the object.
 For more information on the format of the objects received from the Stack Overflow API [click here](https://api.stackexchange.com/docs/wrapper).
 
 ```
@@ -418,12 +419,12 @@ In the following code snippet we create the ```dataSets``` array and populate it
  
 ```
 var dataSets = [];
-_.forEach(items, function (item) {
+for (var i=0; i<items.length; i++) {
     dataSets.push({
-        name: item.name,
-        label: item.name
+        name: items[i].name,
+        label: items[i].name
     });
-});
+}
 ```
 Finally, we attach the ```dataSets``` array to the pipe configuration to be displayed to the user and return:
 
@@ -453,6 +454,155 @@ Now that we are populating a list of data sets let's test it from the Simple Dat
 6. You should now see your data set list, similar to the following:
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss6.png]]
+
+### Implement logic to connect and retrieve data
+
+The final step is to retrieve data from your service to be stored in Cloudant. We are going to return
+the most active questions for the specified tag in Stack Overflow. There are two functions 
+
+1. Override the ```doConnect``` function to perform any custom work required before pulling data from the service.
+Typically, this function is used to refresh expiring access tokens. For the purposes of this tutorial we are using non-expiring
+access tokens from Stack Overflow. Refer to the documentation for the service you are connecting to to determine if you need
+to refresh expiring access tokens.
+
+    ```
+    this.doConnectStep = function( done, pipeRunStep, pipeRunStats, pipeRunLog, pipe, pipeRunner ){
+        // do nothing by default
+        return done();
+    };
+    ```
+
+2. Override the ```fetchRecords``` function to pull data from the target service (i.e. Stack Overflow) and push records
+to Cloudant. For the Stack Overflow connector replace the ```fetchRecords``` function with the one below:
+
+    <pre>
+    this.fetchRecords = function( dataSet, pushRecordFn, done, pipeRunStep, pipeRunStats, pipeRunLog, pipe, pipeRunner ){
+    
+        pipeRunLog.debug('Fetching ' + dataSet.name + ' questions from Stack Overflow.');
+    
+        // auth params required to connect to to Stack Overflow 
+        var authParams = '&access_token=' + encodeURIComponent(pipe.oAuth.accessToken);
+        authParams += "&key="  + encodeURIComponent(stackoverflowKey);
+        
+        // tag to run
+        var tagParam = '&tagged=' + encodeURIComponent(dataSet.name);
+        
+        var url = 'https://api.stackexchange.com';
+        url += '/2.2/search'
+        url += '?order=desc&sort=activity&site=stackoverflow';
+        url += authParams;
+        url += tagParam;
+        var requestOptions = {
+            url : url,
+            encoding: null
+        };
+        
+        // submit a request to Stack Overflow to retrieve most active questions for the specified tag 
+        request.get(requestOptions, function(err, response, body) {
+            if(err) {
+                // there was a problem with the request; abort processing
+                // by calling the callback and passing along an error message
+                return done('Fetch request err: ' + err, pipe);
+            }
+            // unzip the response
+            zlib.gunzip(body, function(err, dezipped) {
+                if(err) {
+                    // there was a problem with the request; abort processing
+                    // by calling the callback and passing along an error message
+                    return done('Fetch request err: ' + err, pipe);
+                }
+                
+                // get and parse the json response
+                var json = dezipped.toString('utf-8');
+                var items = JSON.parse(json).items;
+                for (var i=0; i<items.length; i++) {
+                    pushRecordFn(items[i]);
+                };
+            
+                // finish
+                return done();
+            
+            }); // zlib.gunzip
+        
+        }); // request.get
+    
+    }; // fetchRecords
+    </pre>
+
+Similar to the ```getSampleDataSetList``` function the ```fetchRecords``` function starts by declaring authentication parameters to use with the HTTP request.
+
+```
+var authParams = '&access_token=' + encodeURIComponent(pipe.oAuth.accessToken);
+authParams += "&key="  + encodeURIComponent(stackoverflowKey);
+```
+
+After declaring the ```authParams``` we set the ```tagParam``` to be used to filter only those questions that match the tag selected by the user.
+In this case the tag is the name of the data set.
+
+```
+var tagParam = '&tagged=' + encodeURIComponent(dataSet.name);
+```
+     
+Then we build the URL to retrieve the most active questions for the specified tag and issue the request to Stack Overflow.
+
+<pre>
+var url = 'https://api.stackexchange.com';
+url += '/2.2/search'
+url += '?order=desc&sort=activity&site=stackoverflow&filter=withbody';
+url += authParams;
+url += tagParam;
+var requestOptions = {
+    url : url,
+    encoding: null
+};
+        
+// submit a request to Stack Overflow to retrieve popular tags 
+request.get(requestOptions, function(err, response, body) {
+</pre>
+
+If the request executes successfully we attempt to unzip the response:
+
+```
+zlib.gunzip(body, function(err, dezipped) {
+```
+
+After the response is unzipped we parse it into an object and access the items array on the object.
+
+```
+var json = dezipped.toString('utf-8');
+var items = JSON.parse(json).items;
+```
+
+This time the items array will contain a list of questions. This is the data that will be pushed to Cloudant.
+To push the records to Cloudant we simply call the ```pushRecordFn``` function that was passed into this function.
+You can pass the entire items array (```pushRecordFn(items)```), or push each item individually. Here we push each
+item individually:
+ 
+```
+for (var i=0; i<items.length; i++) {
+    pushRecordFn(items[i]);
+};
+```
+
+When we are done we simply call done:
+
+```
+return done();
+```
+
+Checkpoint: **Run the Simple Data Pipe**.
+
+That's it. We should now have a fully functional connector. Let's test it: 
+
+1. Issue the ```cf push``` command from the Cloud Foundry CLI:
+
+    ```simple-data-pipe> cf push```
+
+2. Open the Simple Data Pipe app (ex. https://simple-data-pipe-stackoverflow.mybluemix.net/).
+3. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
+4. Click the **Connect to Service** button (ex. **Connect to Stack Overflow**).
+5. Click the **Save and continue** button:
+6. Select a tag from the list and click 
 
 
 #### Updating README.md
