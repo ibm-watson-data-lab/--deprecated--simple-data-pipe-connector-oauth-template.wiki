@@ -250,10 +250,6 @@ To do so we will return the following object:
     simple-data-pipe-connector-stackoverflow> git push
     ```
 
-7. Run ```cf push``` on the Simple Data Pipe to reload the changes and restart your Simple Data Pipe.
-
-    ```simple-data-pipe> cf push```
-
 Checkpoint: **Run the Simple Data Pipe**.
 
 Now that we have OAuth credentials and we have made the appropriate updates to our connector we can test authentication support for our connector from the Simple Data Pipe application.
@@ -262,25 +258,25 @@ Now that we have OAuth credentials and we have made the appropriate updates to o
 
     ```simple-data-pipe> cf push```
 
-2. Open the Simple Data Pipe app (ex. https://simple-data-pipe-stackoverflow.mybluemix.net/).
+2. Open the Simple Data Pipe app.
 3. Click **Create A New Pipe**.
 4. Under _Type_ select **Stack Overflow** (or the name of your connector).
 5. Under _Name_ enter a unique name for this pipe (ex. **stackoverflow**).
 6. Click the **Save and continue** button.
 7. In the Connect screen, under _Consumer key_ enter the _Client Id_ for the application you registered with Stack Overflow, or other service.
 8. Under _Consumer secret_ enter the _Client Secret_ for the application you registered with Stack Overflow, or other service.
-9. Click the **Connect to Service** button (ex. **Connect to Stack Overflow**).
+9. Click the **Connect to <Service Name>** button (ex. **Connect to Stack Overflow**).
 
 [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4.png]]
 
 Note: Your connector still won't do anything, yet. In the next step we will walk through the process of connecting to 
-Stack Overflow (or your service).
+Stack Overflow (or the service you are working with).
 
 ### Provide a list of data sets
 
 The Simple Data Pipe allows you to provide users with a list of data sets that can be retrieved from the target service.
 For the Stack Overflow connector we are going to provide users with a list of popular tags. When the connector is complete a
-user will be able to select a tag and the connector will retrieve the most popular questions for that tag.
+user will be able to select a tag and retrieve the most popular questions for that tag.
  
 1. We are going to be using the [request module](https://github.com/request/request) to make HTTP GET requests to Stack Overflow. Add a dependency to the request module in the _package.json_ file of the new connector:
  
@@ -427,7 +423,7 @@ for (var i=0; i<items.length; i++) {
     });
 }
 ```
-Finally, we attach the ```dataSets``` array to the pipe configuration to be displayed to the user and return:
+Finally, we attach the ```dataSets``` array to the pipe configuration (to be displayed to the user) and return:
 
 ```
 // attach the dataSets to the data pipe configuration
@@ -445,9 +441,9 @@ Now that we are populating a list of data sets let's test it from the Simple Dat
 
     ```simple-data-pipe> cf push```
 
-2. Open the Simple Data Pipe app (ex. https://simple-data-pipe-stackoverflow.mybluemix.net/).
+2. Open the Simple Data Pipe app.
 3. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
-4. Click the **Connect to Service** button (ex. **Connect to Stack Overflow**).
+4. Click the **Connect to <Service Name>** button (ex. **Connect to Stack Overflow**).
 5. Click the **Save and continue** button:
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss5.png]]
@@ -601,7 +597,7 @@ That's it. We should now have a fully functional connector. Let's test it:
 
 2. Open the Simple Data Pipe app (ex. https://simple-data-pipe-stackoverflow.mybluemix.net/).
 3. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
-4. Click the **Connect to Service** button (ex. **Connect to Stack Overflow**).
+4. Click the **Connect to <Service Name>** button (ex. **Connect to Stack Overflow**).
 5. Click the **Save and continue** button.
 6. Select a tag from the list and click **Save and continue**.
 7. On the _Schedule_ page click **Save and continue**.
