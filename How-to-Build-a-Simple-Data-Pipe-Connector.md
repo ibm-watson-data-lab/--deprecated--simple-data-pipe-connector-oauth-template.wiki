@@ -457,13 +457,21 @@ Checkpoint: **Run the Simple Data Pipe**.
 
 Now that we are populating a list of data sets let's test it from the Simple Data Pipe application.
 
-1. Issue the ```cf push``` command from the Cloud Foundry CLI:
+1. Make sure you push your changes to your GitHub account:
+
+    ```
+    simple-data-pipe-connector-stackoverflow> git add package.json
+    simple-data-pipe-connector-stackoverflow> git add lib/index.js
+    simple-data-pipe-connector-stackoverflow> git commit -m "Updated passport strategy"
+    simple-data-pipe-connector-stackoverflow> git push
+    ```
+
+2. Issue the ```cf push``` command from the Cloud Foundry CLI:
 
     ```simple-data-pipe> cf push```
 
-2. Open or reload the Simple Data Pipe app.
-3. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
-4. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**).
+3. Open or reload the Simple Data Pipe app.
+4. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
 5. Click the **Save and continue** button:
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss5.png]]
