@@ -462,7 +462,7 @@ the most active questions for the specified tag in Stack Overflow. There are two
 
 1. Override the ```doConnect``` function to perform any custom work required before pulling data from the service.
 Typically, this function is used to refresh expiring access tokens. For the purposes of this tutorial we are using non-expiring
-access tokens from Stack Overflow. Refer to the documentation for the service you are connecting to to determine if you need
+access tokens from Stack Overflow. Refer to the documentation for the service you are working with to determine if you need
 to refresh expiring access tokens.
 
     ```
