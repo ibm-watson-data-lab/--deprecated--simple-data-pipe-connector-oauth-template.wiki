@@ -290,11 +290,9 @@ Now that we have OAuth credentials and we have made the appropriate updates to o
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss5.png]]
 
 Note: Your connector still won't do anything, yet. In the next step we will walk through the process of connecting to 
-Stack Overflow (or the service you are working with). 
+Stack Overflow (or the service you are working with). Before moving on to the next step delete the pipe that was just created.
 
-In preparation of the next step you will need to delete the pipe that was just created.
-
-1. If not already expanded, click the name of the new pipe in the left menu.
+1. If not already selected, click the name of the new pipe in the left menu.
 1. Click **Settings**.
 3. Click the **Delete** button.
 
@@ -483,7 +481,7 @@ Now that we are populating a list of data sets let's test it from the Simple Dat
 6. Click the **Save and continue** button.
 7. In the Connect screen, under _Consumer key_ enter the _Client Id_ for the application you registered with Stack Overflow, or other service.
 8. Under _Consumer secret_ enter the _Client Secret_ for the application you registered with Stack Overflow, or other service.
-9. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**). (Note: since we have already authenticated you should not be redirected to Stack Overflow).
+9. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**). Note: since we have already authenticated you should not be redirected to Stack Overflow.
 10. Click the **Save and continue** button.
 11. On the _Filter Data_ page you should now see your data set list, similar to the following:
 
@@ -628,34 +626,42 @@ Checkpoint: **Run the Simple Data Pipe**.
 
 That's it. We should now have a fully functional connector. Let's test it: 
 
-1. Issue the ```cf push``` command from the Cloud Foundry CLI:
+1. Make sure you push your changes to your GitHub account:
+
+    ```
+    simple-data-pipe-connector-stackoverflow> git add lib/index.js
+    simple-data-pipe-connector-stackoverflow> git commit -m "Populate dataSets array with tags"
+    simple-data-pipe-connector-stackoverflow> git push
+    ```
+
+2. Issue the ```cf push``` command from the Cloud Foundry CLI:
 
     ```simple-data-pipe> cf push```
 
-2. Open or reload the Simple Data Pipe app.
-3. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
-4. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**).
-5. Click the **Save and continue** button.
-6. Select a tag from the list and click **Save and continue**.
-7. On the _Schedule_ page click **Save and continue**.
-8. On the _Activity_ page click **Run now**:
+3. Open or reload the Simple Data Pipe app.
+4. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
+5. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**).
+6. Click the **Save and continue** button.
+7. Select a tag from the list and click **Save and continue**.
+8. On the _Schedule_ page click **Save and continue**.
+9. On the _Activity_ page click **Run now**:
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss7.png]]
 
-9. After your data pipe has finished running click the **View Details** button:
+10. After your data pipe has finished running click the **View Details** button:
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss8.png]]
     
-10. The details page will show you the status of each run, including the number of records moved by the pipe into Cloudant:
+11. The details page will show you the status of each run, including the number of records moved by the pipe into Cloudant:
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss9.png]]
     
-11. Navigate to your Cloudant dashboard for the Simple Data Pipe and you will see a new database has been created:
+12. Navigate to your Cloudant dashboard for the Simple Data Pipe and you will see a new database has been created:
  
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss10.png]]
 
-12. Click the database name (ex. **stackoverflow_javascript**).
-13. Click the edit document button for one of the documents and you will see the data moved by the pipe into Cloudant.
+13. Click the database name (ex. **stackoverflow_javascript**).
+14. Click the edit document button for one of the documents and you will see the data moved by the pipe into Cloudant.
 Here is an example of a Stack Overflow question:
  
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss11.png]]
