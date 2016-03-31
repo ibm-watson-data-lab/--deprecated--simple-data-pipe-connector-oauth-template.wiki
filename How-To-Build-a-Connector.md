@@ -82,10 +82,11 @@ For now we will only change a few properties:
 1. Open the _package.json_ file in your favorite text editor or IDE.
 2. Set _name_ to the name of your new GitHub repository (for Stack Overflow we'll use **simple-data-pipe-connector-stackoverflow**).
 3. Set _description_ to a user friendly description of the connector (ex. **Simple Data Pipe connector for Stack Overflow**).
-4. Set _repository_ | _url_ to your new GitHub repository (ex. **ht<span>tps://</span>github.com/your-github-account/simple-data-pipe-connector-stackoverflow**). 
-5. Set _author_ to your email address or contact information. 
-6. Set _license_ if necessary.
-7. Set _bugs_ | _url_ to Github (or your public) issue tracking system URL.
+4. Set _repository_ | _url_ to your new GitHub repository (ex. **ht<span>tps://</span>github.com/your-github-account/simple-data-pipe-connector-stackoverflow**).
+5. Set _simple_data_pipe_ | _name_ to a shorter, unqiue name for this connector (ex. **stackoverflow**)
+6. Set _author_ to your email address or contact information. 
+7. Set _license_ if necessary.
+8. Set _bugs_ | _url_ to Github (or your public) issue tracking system URL.
 
 Your _package.json_ should look similar to the following:
 
