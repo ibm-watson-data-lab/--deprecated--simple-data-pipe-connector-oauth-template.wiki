@@ -265,7 +265,7 @@ Now that we have OAuth credentials and we have made the appropriate updates to o
 6. Click the **Save and continue** button.
 7. In the Connect screen, under _Consumer key_ enter the _Client Id_ for the application you registered with Stack Overflow, or other service.
 8. Under _Consumer secret_ enter the _Client Secret_ for the application you registered with Stack Overflow, or other service.
-9. Click the **Connect to <Service Name>** button (ex. **Connect to Stack Overflow**).
+9. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**).
 
 [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4.png]]
 
@@ -443,7 +443,7 @@ Now that we are populating a list of data sets let's test it from the Simple Dat
 
 2. Open the Simple Data Pipe app.
 3. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
-4. Click the **Connect to <Service Name>** button (ex. **Connect to Stack Overflow**).
+4. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**).
 5. Click the **Save and continue** button:
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss5.png]]
@@ -597,7 +597,7 @@ That's it. We should now have a fully functional connector. Let's test it:
 
 2. Open the Simple Data Pipe app (ex. https://simple-data-pipe-stackoverflow.mybluemix.net/).
 3. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
-4. Click the **Connect to <Service Name>** button (ex. **Connect to Stack Overflow**).
+4. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**).
 5. Click the **Save and continue** button.
 6. Select a tag from the list and click **Save and continue**.
 7. On the _Schedule_ page click **Save and continue**.
