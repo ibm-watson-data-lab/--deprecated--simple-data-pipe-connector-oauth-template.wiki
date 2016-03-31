@@ -142,11 +142,11 @@ We are almost ready to run your connector (even though it doesn't do anything, y
 
 1. When you deployed the Simple Data Pipe to Bluemix you should have followed the instructions to **manually** deploy it, including cloning the Simple Data repository. If you did not follow these steps, or do not have a local copy of the Simple Data Pipe [click here](https://github.com/ibm-cds-labs/simple-data-pipe) and follow the instructions for **manually** deploying the Simple Data Pipe to Bluemix.
 2. Open the _package.json_ file in your local Simple Data Pipe directory.
-3. Add a dependency to your new connector repository similar to the following:
+3. Add a dependency to your new connector repository, similar to the following (be sure to replace _your-github-account_ with your actual GitHub account):
 
-```json
-"simple-data-pipe-connector-stackoverflow": "https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow",
-```
+<pre>
+"simple-data-pipe-connector-stackoverflow": "https://github.com/<b>your-github-account</b>/simple-data-pipe-connector-stackoverflow",
+</pre>
 
 Checkpoint: **Run the Simple Data Pipe**.
 
@@ -163,7 +163,7 @@ We are now ready to deploy the Simple Data Pipe with your connector.
 
 [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss1.png]]
 
-Note: Your connector won't actually do anything, yet, so there is no need to actually finish creating the pipe. If you do create the pipe you will need to delete it before proceeeding with the rest of the tutorial. You can do so by clicking **Settings**, under your data pipe name, and then **Delete**.
+Note: Your connector won't actually do anything, yet, so there is no need to finish creating the pipe. If you do create the pipe you will need to delete it before proceeeding with the rest of the tutorial. You can do so by clicking **Settings**, under your data pipe name, and then **Delete**.
 
 ### Register and receive OAuth credentials from Stack Overflow
 
