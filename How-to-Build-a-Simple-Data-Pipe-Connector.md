@@ -220,9 +220,7 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
     var dataSourcePassportStrategy = require('<b>passport-stackexchange</b>').Strategy;
     </pre>
 
-4. Add any authorization parameters required by the service to the ```getPassportAuthorizationParams``` function.
-Stack Overflow does not require any custom parameters (the app will be granted read-only access by default), but for the purposes of this tutorial we are going to request access tokens from Stack Overflow that do not expire. 
-Update the ```getPassportAuthorizationParams``` function as follows:
+4. Add any authorization parameters required by the service to the ```getPassportAuthorizationParams``` function. Stack Overflow does not require any custom parameters (the app will be granted read-only access by default), but for the purposes of this tutorial we are going to request access tokens from Stack Overflow that do not expire. Update the ```getPassportAuthorizationParams``` function as follows:
 
     <pre>
     this.getPassportAuthorizationParams = function() {
