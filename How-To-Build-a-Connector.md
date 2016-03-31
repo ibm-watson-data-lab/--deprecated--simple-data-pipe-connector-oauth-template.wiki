@@ -210,7 +210,7 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
 
 4. Add any authorization parameters required by the service to the ```getPassportAuthorizationParams``` function.
 Stack Overflow does not require any custom parameters (the app will be granted read-only access by default), but for the purposes of this tutorial we are going to request access tokens from Stack Overflow that do not expire. 
-To do so we will return the following object;
+To do so we will return the following object:
 
     ```
     this.getPassportAuthorizationParams = function() {
@@ -218,11 +218,11 @@ To do so we will return the following object;
     }; // getPassportAuthorizationParams
     ```
 
-5. Add any custom options required by the service to the ```dataSourcePassportStrategy``` object in the ```getPassportStrategy``` function.
-    1. For Stack Overflow we need to add the Key property.
-    2. Copy the _Key_ value from the Simple Data Pipe Connector application registered on Stack Apps.
-    3. Add a variable at the top of the _index.js_ file with the copied value.
-    4. Add a _key_ property to the dataSourcePassportStrategy that references the newly created variable:
+5. Add any custom options required by the service to the ```dataSourcePassportStrategy``` object in the ```getPassportStrategy``` function. For Stack Overflow we need to add the Key property.
+    
+    1. Copy the _Key_ value from the Simple Data Pipe Connector application registered on Stack Apps.
+    2. Add a variable at the top of the _index.js_ file with the copied value.
+    3. Add a _key_ property to the dataSourcePassportStrategy that references the newly created variable:
 
     <pre>
     var dataSourcePassportStrategy = require('passport-stackexchange').Strategy; 
