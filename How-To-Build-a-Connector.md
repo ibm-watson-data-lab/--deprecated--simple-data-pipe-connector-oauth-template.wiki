@@ -92,21 +92,21 @@ Your _package.json_ should look similar to the following:
 
 <pre>
 {
-  "name": "simple-data-pipe-connector-stackoverflow",
+  <b>"name": "simple-data-pipe-connector-stackoverflow",</b>
   "version": "0.0.1",
-  "description": "Simple Data Pipe connector for Stack Overflow",
+  <b>"description": "Simple Data Pipe connector for Stack Overflow",</b>
   "repository": {
     "type": "git",
-    "url": "https://github.com/<b>your-github-account</b>/simple-data-pipe-connector-stackoverflow"
+    <b>"url": "https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow"</b>
   },
   "simple_data_pipe" : {
-    "name": "stackoverflow",
+    <b>"name": "stackoverflow",</b>
     "service_dependencies" : []
   },
-  "author": "somebody@some.company",
+  <b>"author": "somebody@some.company",</b>
   "license": "Apache-2.0",
   "bugs": { 
-    "url" : "https://github.com/<b>your-github-account</b>/simple-data-pipe-connector-stackoverflow/issues"
+    <b>"url" : "https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow/issues"</b>
   },
   "...": "..."
 }
