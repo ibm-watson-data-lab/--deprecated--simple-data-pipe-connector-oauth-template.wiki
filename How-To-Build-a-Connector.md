@@ -83,7 +83,7 @@ For now we will only change a few properties:
 2. Set _name_ to the name of your new GitHub repository (for Stack Overflow we'll use **simple-data-pipe-connector-stackoverflow**).
 3. Set _description_ to a user friendly description of the connector (ex. **Simple Data Pipe connector for Stack Overflow**).
 4. Set _repository_ | _url_ to your new GitHub repository (ex. **ht<span>tps://</span>github.com/your-github-account/simple-data-pipe-connector-stackoverflow**).
-5. Set _simple_data_pipe_ | _name_ to a shorter, unqiue name for this connector (ex. **stackoverflow**)
+5. Set _simple_data_pipe_ | _name_ to a shorter, unqiue name for this connector (ex. **stackoverflow**).
 6. Set _author_ to your email address or contact information. 
 7. Set _license_ if necessary.
 8. Set _bugs_ | _url_ to Github (or your public) issue tracking system URL.
@@ -127,16 +127,25 @@ var connectorInfo = {
 };
 </pre>
 
+Push your changes to your GitHub account:
+
+```
+simple-data-pipe-connector-stackoverflow> git add package.json
+simple-data-pipe-connector-stackoverflow> git add lib/index.js
+simple-data-pipe-connector-stackoverflow> git commit -m "Updated connector metadata"
+simple-data-pipe-connector-stackoverflow> git push
+```
+
 ### Register your connector with the Simple Data Pipe
 
 We are almost ready to run your connector (even though it doesn't do anything, yet!). To run your connector we first have to register it with the Simple Data Pipe:
 
 1. When you deployed the Simple Data Pipe to Bluemix you should have followed the instructions to **manually** deploy it, including cloning the Simple Data repository. If you did not follow these steps, or do not have a local copy of the Simple Data Pipe [click here](https://github.com/ibm-cds-labs/simple-data-pipe) and follow the instructions for **manually** deploying the Simple Data Pipe to Bluemix.
 2. Open the _package.json_ file in your local Simple Data Pipe directory.
-3. Add a dependency to your new connector repository to the _package.json_ file similar to the following:
+3. Add a dependency to your new connector repository similar to the following:
 
 ```json
-"simple-data-pipe-connector-stackoverflow": "https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow"
+"simple-data-pipe-connector-stackoverflow": "https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow",
 ```
 
 Checkpoint: **Run the Simple Data Pipe**.
