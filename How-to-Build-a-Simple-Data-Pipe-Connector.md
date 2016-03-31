@@ -521,7 +521,7 @@ to Cloudant. For the Stack Overflow connector replace the ```fetchRecords``` fun
         
         var url = 'https://api.stackexchange.com';
         url += '/2.2/search'
-        url += '?order=desc&sort=activity&site=stackoverflow';
+        url += '?order=desc&sort=activity&site=stackoverflow&filter=withbody';
         url += authParams;
         url += tagParam;
         var requestOptions = {
@@ -639,7 +639,7 @@ That's it. We should now have a fully functional connector. Let's test it:
     ```simple-data-pipe> cf push```
 
 3. Open or reload the Simple Data Pipe app.
-4. Click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
+4. If not already selected, click the data pipe you created previously (if you deleted it then follow the steps above to create a new data pipe).
 5. Click **Filter Data** under the name of your pipe.
 6. Select a tag from the list and click **Save and continue**.
 7. On the _Schedule_ page click **Save and continue**.
