@@ -228,7 +228,8 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
     <pre>
     this.getPassportAuthorizationParams = function() {
       <b>return {no_expiry:true};</b>
-    };<pre>
+    };
+    <pre>
 
 5. Add any custom options required by the service to the ```dataSourcePassportStrategy``` object in the ```getPassportStrategy``` function. For Stack Overflow we need to add the Key property.
     
@@ -427,7 +428,7 @@ If the request executes successfully we attempt to unzip the response (remember,
 zlib.gunzip(body, function(err, dezipped) {
 ```
 
-An sample response from Stack Overflow is below. For more information on the format of the objects received from the Stack Overflow API [click here](https://api.stackexchange.com/docs/wrapper).
+A sample response from Stack Overflow is below. For more information on the format of the objects received from the Stack Overflow API [click here](https://api.stackexchange.com/docs/wrapper).
 
 ```
 "items": [
@@ -691,12 +692,24 @@ Here is an example of a Stack Overflow question:
 
 ### Next Steps
 
-#### Update the README.md file
+Now that you've created a fully functional connector here are some next steps that may be helpful:
 
-The connector's `README.md` main purpose is to guide Simple Data Pipe users through the connector deployment process: 
- * Verify that the stated pre-requisites can be met.
- * Deploy the Simple Data Pipe application.
- * Provision Bluemix services that are required by the connector.
- * If required, outline how to configure OAuth access in the cloud data source.
+1. Make sure you are retrieving all the data you need.
+    1. Add support for paging, if necessary, to retrieve more records. In this example we are only retruning the first 30 results from Stack Overflow.
+    2. Retrieve other related data from the same or other data sources. For example, we are only returning questions from Stack Overflow. It would make sense to return the top answers for each question as well.
 
-The starter code contains README.md files that you can customize as needed.
+2. Enhance your connector with other Bluemix services, such as [Watson Tone Analyzer](http://www.ibm.com/smarterplanet/us/en/ibmwatson/developercloud/tone-analyzer.html).
+
+3. Optimize your data format based on how you are using your data after it has been  
+
+4. Connect to more services. Follow these steps to create connectors to other services you need to retrieve data from other services.
+
+5. Update the README.md file
+
+    The connector's `README.md` main purpose is to guide Simple Data Pipe users through the connector deployment process: 
+        * Verify that the stated pre-requisites can be met.
+         * Deploy the Simple Data Pipe application.
+         * Provision Bluemix services that are required by the connector.
+         * If required, outline how to configure OAuth access in the cloud data source.
+        
+    The starter code contains README.md files that you can customize as needed.
