@@ -228,8 +228,7 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
     <pre>
     this.getPassportAuthorizationParams = function() {
       <b>return {no_expiry:true};</b>
-    };
-    <pre>
+    };<pre>
 
 5. Add any custom options required by the service to the ```dataSourcePassportStrategy``` object in the ```getPassportStrategy``` function. For Stack Overflow we need to add the Key property.
     
