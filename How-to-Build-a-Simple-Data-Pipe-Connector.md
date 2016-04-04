@@ -177,8 +177,7 @@ The instructions below apply specifically to Stack Overflow, however many servic
 4. In the form, set the _Application Name_ (ex. **Simple Data Pipe Connector**).
 5. Set the _Description_ (ex. **Simple Data Pipe Connector for Stack Overflow**).
 6. Set the _OAuth Domain_ to **mybluemix.net**.
-7. Set the _Application Website_ to the Bluemix route for your Simple Data Pipe app (ex. **ht<span>tps://</span>simple-data-pipe-stackoverflow.mybluemix.net/**). 
-Note: you can find the view and edit the routes assigned to your Simple Data Pipe app from the Bluemix Dashboard:  
+7. Set the _Application Website_ to the Bluemix route for your Simple Data Pipe app (ex. **ht<span>tps://</span>simple-data-pipe-stackoverflow.mybluemix.net/**). Note: you can find the view and edit the routes assigned to your Simple Data Pipe app from the Bluemix Dashboard:  
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss2a.png]]
     
