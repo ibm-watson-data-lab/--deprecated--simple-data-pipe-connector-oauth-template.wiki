@@ -56,7 +56,7 @@ Rename the new GitHub repository:
 
 Clone the repository into any folder on your development machine:
 
-```git clone https://github.com/your-github-account/simple-data-pipe-connector-stackoverflow```
+<pre>git clone https://github.com/<b>your-github-account</b>/simple-data-pipe-connector-stackoverflow</pre>
 
 If you are unsure how to clone a GitHub repository you can find instructions [here](https://help.github.com/articles/cloning-a-repository/).
 
