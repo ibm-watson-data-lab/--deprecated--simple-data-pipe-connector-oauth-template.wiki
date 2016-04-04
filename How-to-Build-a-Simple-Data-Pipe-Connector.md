@@ -696,28 +696,28 @@ Now that you've created a fully functional connector here are a few next steps t
 
 1. Make sure you are retrieving all the data you need.
     
-    * Add support for paging, if necessary, to retrieve more records. In this example we are only returning the first 30 results from Stack Overflow; maybe you want to return 100 or 1,000.
+* Add support for paging, if necessary, to retrieve more records. In this example we are only returning the first 30 results from Stack Overflow; maybe you want to return 100 or 1,000.
     
-    * Retrieve other related data from the same or other data sources. We are only returning questions from Stack Overflow. It would make sense to return the top answers for each question as well.
+* Retrieve other related data from the same or other data sources. We are only returning questions from Stack Overflow. It would make sense to return the top answers for each question as well.
 
 2. Enhance your connector with other Bluemix services.
 
-    * You can add services, such as [Watson Tone Analyzer](http://www.ibm.com/smarterplanet/us/en/ibmwatson/developercloud/tone-analyzer.html), to modify or enhance your data. 
+* You can add services, such as [Watson Tone Analyzer](http://www.ibm.com/smarterplanet/us/en/ibmwatson/developercloud/tone-analyzer.html), to modify or enhance your data. 
 
 3. Optimize your data format.  
 
-    * Optimize the format of the data you are saving to Cloudant based on how you plan to consume that data. For example, consider if you should embed related documents (i.e. answers with questions) or flatten your data.  
+* Optimize the format of the data you are saving to Cloudant based on how you plan to consume that data. For example, consider if you should embed related documents (i.e. answers with questions) or flatten your data.  
 
 4. Connect to more services.
 
-    * Follow these same steps to create connectors to retrieve data from other services.
+* Follow these same steps to create connectors to retrieve data from other services.
 
 5. Update the README.md file
 
-    The connector's `README.md` main purpose is to guide Simple Data Pipe users through the connector deployment process: 
-        * Verify that the stated pre-requisites can be met.
-        * Deploy the Simple Data Pipe application.
-        * Provision Bluemix services that are required by the connector.
-        * If required, outline how to configure OAuth access in the cloud data source.
-        
-    The starter code contains README.md files that you can customize as needed.
+The connector's `README.md` main purpose is to guide Simple Data Pipe users through the connector deployment process: 
+    * Verify that the stated pre-requisites can be met.
+    * Deploy the Simple Data Pipe application.
+    * Provision Bluemix services that are required by the connector.
+    * If required, outline how to configure OAuth access in the cloud data source.
+    
+The starter code contains README.md files that you can customize as needed.
