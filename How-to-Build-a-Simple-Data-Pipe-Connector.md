@@ -347,6 +347,7 @@ Find the ```getSampleDataSetList``` function and replace the entire function wit
         url += authParams;
         var requestOptions = {
             url : url,
+            gzip: true,
             encoding: null
         };
         
@@ -528,6 +529,7 @@ to Cloudant. For the Stack Overflow connector replace the ```fetchRecords``` fun
         url += tagParam;
         var requestOptions = {
             url : url,
+            gzip: true,
             encoding: null
         };
         
