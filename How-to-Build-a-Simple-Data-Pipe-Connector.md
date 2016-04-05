@@ -331,14 +331,7 @@ user will be able to select a tag and retrieve the most popular questions for th
     <b>var request = require('request');</b>
     </pre>
 
-4. Stack Overflow uses gzip to compress responses. We will use the zlib library to decompress the data. Add a reference to the zlib module after the request module: 
-
-    <pre>
-    var request = require('request');
-    <b>var zlib = require('zlib');</b>
-    </pre>
-
-5. The OAuth boilerplate connector (which we used as our baseline for the Stack Overflow connector) defines a function called ```getSampleDataSetList```.
+4. The OAuth boilerplate connector (which we used as our baseline for the Stack Overflow connector) defines a function called ```getSampleDataSetList```.
 Find the ```getSampleDataSetList``` function and replace the entire function with the following (we will walk through the code below):
 
     <pre>
@@ -364,32 +357,22 @@ Find the ```getSampleDataSetList``` function and replace the entire function wit
                 // by calling the callback and passing along an error message
                 return done('Fetch request err: ' + err, null);
             }
-            // unzip the response
-            zlib.gunzip(body, function(err, dezipped) {
-                if(err) {
-                    // there was a problem with the request; abort processing
-                    // by calling the callback and passing along an error message
-                    return done('Fetch request err: ' + err, null);
-                }
-                
-                // get and parse the json response
-                var json = dezipped.toString('utf-8');
-                var items = JSON.parse(json).items;
-                var dataSets = [];
-                for (var i=0; i&lt;items.length; i++) {
-                    dataSets.push({
-                        name: items[i].name,
-                        label: items[i].name
-                    });
-                }
-                
-                // attach the dataSets to the data pipe configuration
-                pipe.tables = dataSets;
-                
-                // invoke callback and pass along the updated data pipe configuration, which now includes a list of data sets the user gets to choose from.
-                return done(null, pipe);
             
-            }); // zlib.gunzip
+            // get and parse the json response
+            var items = JSON.parse(body).items;
+            var dataSets = [];
+            for (var i=0; i&lt;items.length; i++) {
+                dataSets.push({
+                    name: items[i].name,
+                    label: items[i].name
+                });
+            }
+            
+            // attach the dataSets to the data pipe configuration
+            pipe.tables = dataSets;
+            
+            // invoke callback and pass along the updated data pipe configuration, which now includes a list of data sets the user gets to choose from.
+            return done(null, pipe);
         
         }); // request.get
     
@@ -422,15 +405,10 @@ var requestOptions = {
 request.get(requestOptions, function(err, response, body) {
 </pre>
 
-If the request executes successfully we attempt to unzip the response (remember, all responses from Stack Overflow are compressed using gzip. Other services may or may not support this):
-
-```
-zlib.gunzip(body, function(err, dezipped) {
-```
-
+If the request executes successfully ```body``` will contain the JSON response from Stack Overflow. 
 A sample response from Stack Overflow is below. For more information on the format of the objects received from the Stack Overflow API [click here](https://api.stackexchange.com/docs/wrapper).
 
-```
+<pre>
 "items": [
 {
 
@@ -451,13 +429,12 @@ A sample response from Stack Overflow is below. For more information on the form
 
 },
 ...
-```
+</pre>
 
-After the response is unzipped we parse it into an object and access the items array on the object.
+Here we parse ```body``` into an object and access the items array on that object.
 
 ```
-var json = dezipped.toString('utf-8');
-var items = JSON.parse(json).items;
+var items = JSON.parse(body).items;
 ```
 
 The items array will contain a list of tags. These tags will be used as data sets.
@@ -561,25 +538,15 @@ to Cloudant. For the Stack Overflow connector replace the ```fetchRecords``` fun
                 // by calling the callback and passing along an error message
                 return done('Fetch request err: ' + err, pipe);
             }
-            // unzip the response
-            zlib.gunzip(body, function(err, dezipped) {
-                if(err) {
-                    // there was a problem with the request; abort processing
-                    // by calling the callback and passing along an error message
-                    return done('Fetch request err: ' + err, pipe);
-                }
-                
-                // get and parse the json response
-                var json = dezipped.toString('utf-8');
-                var items = JSON.parse(json).items;
-                for (var i=0; i&lt;items.length; i++) {
-                    pushRecordFn(items[i]);
-                };
             
-                // finish
-                return done();
-            
-            }); // zlib.gunzip
+            // get and parse the json response
+            var items = JSON.parse(body).items;
+            for (var i=0; i&lt;items.length; i++) {
+                pushRecordFn(items[i]);
+            };
+        
+            // finish
+            return done();
         
         }); // request.get
     
@@ -617,17 +584,10 @@ var requestOptions = {
 request.get(requestOptions, function(err, response, body) {
 </pre>
 
-If the request executes successfully we attempt to unzip the response:
+Again, we parse ```body``` into an object and access the items array. 
 
 ```
-zlib.gunzip(body, function(err, dezipped) {
-```
-
-After the response is unzipped we parse it into an object and access the items array on the object.
-
-```
-var json = dezipped.toString('utf-8');
-var items = JSON.parse(json).items;
+var items = JSON.parse(body).items;
 ```
 
 This time the items array will contain a list of questions. This is the data that will be pushed to Cloudant.
