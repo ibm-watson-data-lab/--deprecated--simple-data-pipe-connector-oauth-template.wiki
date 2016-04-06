@@ -206,7 +206,7 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
       "lodash": "^4.3.0",
       <b>"passport-stackexchange": "https://github.com/geNAZt/passport-stackexchange",</b>
       "path": "^0.12.7",
-      "simple-data-pipe-sdk": "git://github.com/ibm-cds-labs/simple-data-pipe-sdk.git#pp_validation",
+      "simple-data-pipe-sdk": "git://github.com/ibm-cds-labs/simple-data-pipe-sdk.git",
       "util": "^0.10.3"
     },
     </pre>
