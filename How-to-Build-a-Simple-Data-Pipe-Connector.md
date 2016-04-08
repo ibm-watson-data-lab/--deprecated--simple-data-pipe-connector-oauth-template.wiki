@@ -76,7 +76,7 @@ simple-data-pipe-connector-stackoverflow/
 ### Customize your connector metadata
 
 To identify a module as a connector and understand its dependencies, the Simple Data Pipe application parses your _package.json_ file.
-Refer to the [_package.json_ file in the Simple Data Pipe connector OAuth boilerplate](https://github.com/ibm-cds-labs/simple-data-pipe-connector-oauth-template/blob/master/package.json) for a detailed description of each property.
+Refer to the [_package.json_ file in the Simple Data Pipe connector OAuth boilerplate](https://github.com/ibm-cds-labs/simple-data-pipe-connector-oauth-template/blob/master/package.json) to see all properties.
 For now we will only change a few properties:
 
 1. Open the _package.json_ file in your favorite text editor or IDE.
