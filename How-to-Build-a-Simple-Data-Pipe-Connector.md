@@ -6,7 +6,7 @@ You want to build your own custom connector for the [Simple Data Pipe](https://g
 
 In this tutorial we will build a Simple Data Pipe connector for Stack Overflow.
 The tutorial will walk you step by step through the process of building, registering, deploying, and running your connector inside the [Simple Data Pipe](https://github.com/ibm-cds-labs/simple-data-pipe).
-You can also follow this tutorial to build a connector for other services. 
+You can also follow this tutorial to build a connector for other cloud data sources. 
 
 To build the Stack Overflow connector we will complete the following steps:
 
@@ -34,7 +34,7 @@ Note: the new repository that is created must be made public in order for the Si
 
 #### Stack Overflow Account
 
-In order to connect to Stack Overflow you will need a Stack Overflow account. If you are following this tutorial to connect to another service ensure you have the appropriate access required for that service.
+In order to connect to Stack Overflow you will need a Stack Overflow account. If you are following this tutorial to connect to another data source ensure you have the appropriate access required for that data source.
 
 ### Fork an existing connector
 
@@ -169,7 +169,7 @@ Note: Your connector won't actually do anything, yet, so there is no need to fin
 
 OAuth is an open standard for authorization, commonly used to connect to 3rd party APIs, such as Stack Overflow. 
 To connect to Stack Overflow we need to register an application and receive OAuth credentials.
-The instructions below apply specifically to Stack Overflow, however many services will have similar steps. 
+The instructions below apply specifically to Stack Overflow, however many cloud data sources will have similar steps. 
 
 1. To connect to Stack Overflow you will need an account on Stack Apps. <a href="http://stackapps.com/users/join?ssrc=login" target="_blank">Click here</a> to login or create an account.
 2. Go to the <a href="http://stackapps.com" target="_blank">Stack Apps home page</a>.
@@ -223,7 +223,7 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
     var dataSourcePassportStrategy = require('<b>passport-stackexchange</b>').Strategy;
     </pre>
 
-4. Add any authorization parameters required by the service to the ```getPassportAuthorizationParams``` function. Stack Overflow does not require any custom parameters (the app will be granted read-only access by default), but for the purposes of this tutorial we are going to request access tokens from Stack Overflow that do not expire. Update the ```getPassportAuthorizationParams``` function as follows:
+4. Add any authorization parameters required by the data source to the ```getPassportAuthorizationParams``` function. Stack Overflow does not require any custom parameters (the app will be granted read-only access by default), but for the purposes of this tutorial we are going to request access tokens from Stack Overflow that do not expire. Update the ```getPassportAuthorizationParams``` function as follows:
 
     <pre>
     this.getPassportAuthorizationParams = function() {
@@ -231,7 +231,7 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
     };
     <pre>
 
-5. Add any custom options required by the service to the ```dataSourcePassportStrategy``` object in the ```getPassportStrategy``` function. For Stack Overflow we need to add the Key property.
+5. Add any custom options required by the data source to the ```dataSourcePassportStrategy``` object in the ```getPassportStrategy``` function. For Stack Overflow we need to add the Key property.
     
     1. Copy the _Key_ value from the Simple Data Pipe Connector application registered on Stack Apps.
     2. Add a variable at the top of the _index.js_ file with the copied value:
@@ -254,7 +254,11 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
         },
         </pre>
 
-6. Push your changes to your GitHub account:
+Checkpoint: **Run the Simple Data Pipe**.
+
+Now that we have OAuth credentials and we have made the appropriate updates to our connector we can test authentication support for our connector from the Simple Data Pipe application.
+
+1. Make sure you push your changes to your GitHub account:
 
     ```
     simple-data-pipe-connector-stackoverflow> git add package.json
@@ -262,36 +266,32 @@ You can find other strategies on the [Passport website](http://passportjs.org/).
     simple-data-pipe-connector-stackoverflow> git commit -m "Updated passport strategy"
     simple-data-pipe-connector-stackoverflow> git push
     ```
-
-Checkpoint: **Run the Simple Data Pipe**.
-
-Now that we have OAuth credentials and we have made the appropriate updates to our connector we can test authentication support for our connector from the Simple Data Pipe application.
-
-1. Issue the ```cf push``` command from the Cloud Foundry CLI:
+        
+2. Issue the ```cf push``` command from the Cloud Foundry CLI:
 
     ```simple-data-pipe> cf push```
 
-2. Open or reload the Simple Data Pipe app.
-3. Click **Create A New Pipe**.
-4. Under _Type_ select **Stack Overflow** (or the name of your connector).
-5. Under _Name_ enter a unique name for this pipe (ex. **stackoverflow**).
-6. Click the **Save and continue** button.
-7. In the Connect screen, under _Consumer key_ enter the _Client Id_ for the application you registered with Stack Overflow, or other service.
-8. Under _Consumer secret_ enter the _Client Secret_ for the application you registered with Stack Overflow, or other service.
-9. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**).
+3. Open or reload the Simple Data Pipe app.
+4. Click **Create A New Pipe**.
+5. Under _Type_ select **Stack Overflow** (or the name of your connector).
+6. Under _Name_ enter a unique name for this pipe (ex. **stackoverflow**).
+7. Click the **Save and continue** button.
+8. In the Connect screen, under _Consumer key_ enter the _Client Id_ for the application you registered with Stack Overflow, or other data source.
+9. Under _Consumer secret_ enter the _Client Secret_ for the application you registered with Stack Overflow, or other data source.
+10. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**).
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4.png]]
 
-10. You should be redirected to the Stack Exchange to approve access to the Simple Date Pipe. Click the **Approve** button:
+11. You should be redirected to the Stack Exchange to approve access to the Simple Date Pipe. Click the **Approve** button:
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss4b.png]]
     
-11. Finally, you should be redirected back to the Simple Data Pipe app with a message stating that you have successfully connected:
+12. Finally, you should be redirected back to the Simple Data Pipe app with a message stating that you have successfully connected:
 
     [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-oauth-template/img/ss5.png]]
 
 Note: Your connector still won't do anything, yet. In the next step we will walk through the process of connecting to 
-Stack Overflow (or the service you are working with). Before moving on to the next step delete the pipe that was just created:
+Stack Overflow (or the data source you are working with). Before moving on to the next step delete the pipe that was just created:
 
 1. If not already selected, click the name of the new pipe in the left menu.
 1. Click **Settings**.
@@ -299,7 +299,7 @@ Stack Overflow (or the service you are working with). Before moving on to the ne
 
 ### Provide a list of data sets
 
-The Simple Data Pipe allows you to provide users with a list of data sets that can be retrieved from the target service.
+The Simple Data Pipe allows you to provide users with a list of data sets that can be retrieved from the target data source.
 For the Stack Overflow connector we are going to provide users with a list of popular tags. When the connector is complete a
 user will be able to select a tag and retrieve the most popular questions for that tag.
  
@@ -383,7 +383,7 @@ Find the ```getSampleDataSetList``` function and replace the entire function wit
 The ```getSampleDataSetList``` function starts by declaring authentication parameters to use with the HTTP request.
 Stack Overflow requires that the access token and app key be included as parameters.
 Here we are using the ```accessToken``` associated with the pipe (this was retrieved and saved by the connector) and the ```stackoverflowKey``` we defined earlier.
-Other services may handle authentication differently. Refer to the documentation for the service you are working with.
+Other data sources may handle authentication differently. Refer to the documentation for the data source you are working with.
 
 ```
 var authParams = '&access_token=' + encodeURIComponent(pipe.oAuth.accessToken);
@@ -482,8 +482,8 @@ Now that we are populating a list of data sets let's test it from the Simple Dat
 5. Under _Type_ select **Stack Overflow** (or the name of your connector).
 6. Under _Name_ enter a unique name for this pipe (ex. **stackoverflow**).
 7. Click the **Save and continue** button.
-8. In the Connect screen, under _Consumer key_ enter the _Client Id_ for the application you registered with Stack Overflow, or other service.
-9. Under _Consumer secret_ enter the _Client Secret_ for the application you registered with Stack Overflow, or other service.
+8. In the Connect screen, under _Consumer key_ enter the _Client Id_ for the application you registered with Stack Overflow, or other data source.
+9. Under _Consumer secret_ enter the _Client Secret_ for the application you registered with Stack Overflow, or other data source.
 10. Click the **Connect to _Connector Name_** button (ex. **Connect to Stack Overflow**). Note: since we have already authenticated you should not be redirected to Stack Overflow.
 11. Click the **Save and continue** button.
 12. On the _Filter Data_ page you should now see your data set list, similar to the following:
@@ -492,12 +492,12 @@ Now that we are populating a list of data sets let's test it from the Simple Dat
 
 ### Implement logic to connect and retrieve data
 
-The final step in building our connector is to retrieve data from your service to be stored in Cloudant. We are going to return
+The final step in building our connector is to retrieve data from your data source to be stored in Cloudant. We are going to return
 the most active questions for the specified tag in Stack Overflow. There are two functions we will need to modify:
 
-1. Override the ```doConnect``` function to perform any custom work required before pulling data from the service.
+1. Override the ```doConnect``` function to perform any custom work required before pulling data from the data source.
 Typically, this function is used to refresh expiring access tokens. For the purposes of this tutorial we are using non-expiring
-access tokens from Stack Overflow. Refer to the documentation for the service you are working with to determine if you need
+access tokens from Stack Overflow. Refer to the documentation for the data source you are working with to determine if you need
 to refresh expiring access tokens.
 
     ```
@@ -507,7 +507,7 @@ to refresh expiring access tokens.
     };
     ```
 
-2. Override the ```fetchRecords``` function to pull data from the target service and push records
+2. Override the ```fetchRecords``` function to pull data from the target data source and push records
 to Cloudant. For the Stack Overflow connector replace the ```fetchRecords``` function with the one below:
 
     <pre>
@@ -670,9 +670,9 @@ Now that you've created a fully functional connector here are a few next steps t
 
 * Optimize the format of the data you are saving to Cloudant based on how you plan to consume that data. For example, consider if you should embed related documents (i.e. answers with questions) or flatten your data.  
 
-**Connect to more services.**
+**Connect to more data sources.**
 
-* Follow these same steps to create connectors to retrieve data from other services.
+* Follow these same steps to create connectors to retrieve data from other cloud data sources.
 
 **Update the README.md file.**
 
